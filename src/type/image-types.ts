@@ -1,4 +1,7 @@
 
-export type ImageFile = File & {
-    preview: string;
+export interface ImageFile {
+    id: string;
+    File: File;
+    name: string;
+    previewURL: string
 }

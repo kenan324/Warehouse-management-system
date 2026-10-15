@@ -3,6 +3,7 @@ import { FC, useEffect, useState } from "react";
 import Image from "next/image";
 import { ImageFile } from "@/type/image-types";
 import GalleryModal from "./modal/galleryModal/GalleryModal";
+import { file, uuid } from "zod";
 
 
 interface GalleryCardProp {
@@ -19,19 +20,21 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
     
  
     useEffect(() => {
-        const imageFile = (files.map((file) => 
-        // create preview to file property
-        Object.assign(file, { preview: URL.createObjectURL(file)})
-        ));
+        const imageFile: ImageFile[] = files.map((file) => ({
+            id: crypto.randomUUID(),
+            File: file,
+            name: file.name,
+            previewURL: URL.createObjectURL(file),
+        }))
         setArrayOfImages(imageFile);
         setImage(imageFile[0]);
         // remove preview from object to clean up memory 
-        return () => imageFile.forEach((file) => URL.revokeObjectURL(file.preview))
+        return () => imageFile.forEach((file) => URL.revokeObjectURL(file.previewURL))
     }, [files]);
 
     useEffect(() => {
         
-        if (!arrayOfImages.some((img) => img.name === image?.name)) {
+        if (!arrayOfImages.some((img) => img.id === image?.id)) {
             setImage(arrayOfImages[0]);
         }
     }, [arrayOfImages, image]);
@@ -86,7 +89,6 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
             >
                 Modal
             </button>
-
             <GalleryModal
                 open={isModalOpen}
                 onOpenChange={() => setIsModalOpen((prev) => !prev)}
@@ -95,7 +97,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
             />
             <div className="relative h-70 w-full overflow-hidden rounded-xl">
                 <Image 
-                src={image.preview}
+                src={image.previewURL!} // to do add fallback img
                 alt={image.name}
                 fill
                 unoptimized
@@ -108,7 +110,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
                 <MoveButton symbol="←" direction={-1}/>
                 {visibleImages.map((img, index) => (
                     <button
-                    key={index}
+                    key={img.id}
                     onClick={() => setImage(img)}
                     className={`relative h-20 w-20 overflow-hidden rounded-b-lg border-2 transition-opacity
                         ${
@@ -118,7 +120,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
                         }`}
                     >
                         <Image 
-                        src={img.preview}
+                        src={img.previewURL!}
                         alt={img.name}
                         fill
                         unoptimized
