@@ -36,13 +36,16 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
     const onDrop = useCallback( (acceptedFiles: File[]) => {
             if (acceptedFiles.length) {
                 console.log("Accepted files:", acceptedFiles);
-                const imageFile = (acceptedFiles.map((file) => 
-                Object.assign(file, { preview: URL.createObjectURL(file) })
-                ));
+                const imageFile: ImageFile[] = acceptedFiles.map((file) => ({
+                    id: crypto.randomUUID(),
+                    File: file,
+                    name: file.name,
+                    previewURL: URL.createObjectURL(file),
+                }))
 
                 setArrayOfImages((prev) => [...imageFile, ...prev ])
                 // to do refactor assign preview object 
-                return () => arrayOfImages.forEach((file) => URL.revokeObjectURL(file.preview));
+                return () => arrayOfImages.forEach((file) => URL.revokeObjectURL(file.previewURL));
             }
         },
     [setArrayOfImages]
@@ -130,7 +133,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                     <div className="mt-3 grid grid-cols-3 place-items-center gap-2">
                         {arrayOfImages.map((img, index) => (
                             <button
-                            key={index}
+                            key={img.id}
                             onClick={() => {selecting ? toggleSelect(index) : setImage(img)}}
                             className={`relative h-60 w-60 overflow-hidden rounded-2xl border-2 transition-all
                                 ${
@@ -148,7 +151,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                                 
                             >
                                 <Image 
-                                src={img.preview}
+                                src={img.previewURL}
                                 alt={img.name}
                                 fill
                                 className="h-full w-full  object-cover "
