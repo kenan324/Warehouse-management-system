@@ -1,5 +1,5 @@
 "use client"
-import { FC, useEffect, useState } from "react";
+import { FC, useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import { ImageFile } from "@/type/image-types";
 import GalleryModal from "./modal/galleryModal/GalleryModal";
@@ -8,10 +8,12 @@ import { file, uuid } from "zod";
 
 interface GalleryCardProp {
     files : File[];
+    onImageChange?: (images: ImageFile[]) => void;
 }
 
 const GalleryCard: React.FC<GalleryCardProp> = ({
-    files
+    files,
+    onImageChange
 }) => {
     const [arrayOfImages, setArrayOfImages] = useState<ImageFile[]>([]);
     const [image, setImage] = useState<ImageFile | null> ();
@@ -38,6 +40,10 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
             setImage(arrayOfImages[0]);
         }
     }, [arrayOfImages, image]);
+
+    useEffect(() => {
+        onImageChange?.(arrayOfImages);
+    }, [arrayOfImages, onImageChange])
 
     // return null for undefined selectedImage
     if (!image) return null;
