@@ -36,4 +36,24 @@ export const imageService = {
         }
     },
 
+
+    async uploadImageToCloud(id: string, buffer: Buffer, type: string): Promise<void> {
+    
+        const key = `images/${id}` 
+        const command = new PutObjectCommand({
+           Bucket: storageBucket,
+           Key: key,
+           Body: buffer,
+           ContentType: type, 
+        });
+
+        try{
+            await s3.send(command);
+        } catch(error){
+            throw new Error("Failed to upload Image to cloud") 
+        }
+        
+    },
+
+
 }

@@ -17,6 +17,7 @@ import Dropzone from "@/components/ui/Dropzone/Dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
 import { ImageFile } from "@/type/image-types";
 
+
 const options: Option[]= [
     {
         name: "Unit",
@@ -86,11 +87,43 @@ export default function AddItemFrom() {
             throw new Error (error);
         }
         
-        return key;
+        return {key, id};
     }
 
+    async function uploadImage(file: File ,id:  string) {
+
+        const formdata =  new FormData();
+        formdata.append("file", file);
+        formdata.append("id", id);
+
+        const responseUploadImage = await fetch("api/products/image", {
+            method: 'PUT',
+            body: formdata
+        });
+        const { error } = await responseUploadImage.json(); 
+
+        if (!responseUploadImage.ok){
+            throw new Error (error);
+        }
+    }
 
     const handleAction = async(formData: FormData) => {
+        
+
+        
+        const result = await Promise.allSettled(
+            arrayOfImages.map(async (image) => {
+                const { key, id } = await generatePresignedURL(image.File);
+
+                await uploadImage(image.File, image.id);
+            })
+        );
+        // to do change the error handle 
+        const error = result.filter((r) => r.status === "rejected");
+
+        if (error.length > 0){
+            console.log(`${error.length} failed`, error);
+        }
         
     }
 

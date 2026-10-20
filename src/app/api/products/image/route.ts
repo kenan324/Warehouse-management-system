@@ -37,3 +37,23 @@ export async function POST(request: NextRequest) {
         );
     } 
 } 
+
+
+export async function PUT(request: NextRequest){
+    try{
+        const formData = await request.formData();
+
+        const file = formData.get("file") as File;
+        const id = formData.get("id") as string;
+        //for uploading a s3 bucket you need to change the File object to binary;
+        const buffer = Buffer.from(await file.arrayBuffer());
+
+        await imageService.uploadImageToCloud(id, buffer, file.type);
+        return NextResponse.json({status: 200})
+    }catch{
+        return NextResponse.json(
+            {error:"Server PUT Error"}, 
+            {status: 500}
+        );
+    }
+}
