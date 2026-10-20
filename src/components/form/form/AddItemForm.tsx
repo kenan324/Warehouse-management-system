@@ -4,7 +4,7 @@ import GalleryCard from "@/components/components-cards/GalleryCard";
 import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
-import { useActionState, useEffect, useState } from "react";
+import { useActionState, useCallback, useEffect, useState } from "react";
 import { submitActionFrom } from "@/action/item-action";
 import { initialActionState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
@@ -15,6 +15,7 @@ import { getSelectedOption } from "@/utils/options/options";
 import Textarea from "../textarea/Textarea"; 
 import Dropzone from "@/components/ui/Dropzone/Dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
+import { ImageFile } from "@/type/image-types";
 
 const options: Option[]= [
     {
@@ -62,8 +63,39 @@ export default function AddItemFrom() {
         handleChange,
     } = useItem();
 
+    const [arrayOfImages, setArrayOfImages] = useState<ImageFile[]>([])
+    const handleImageChange = useCallback((images: ImageFile[]) => {
+        if(!images.length) return;
+        setArrayOfImages(images);
+    }, [])
+
+
+    async function generatePresignedURL(file: File){
+       
+        const responsePresignedURL = await fetch("api/products/image", {
+            method: 'POST',
+            body: JSON.stringify({
+                name: file.name,
+                filetype: file.type,
+                size: file.size,
+            }),   
+        });
+        const { key, id ,error } = await responsePresignedURL.json(); 
+
+        if (!responsePresignedURL.ok){
+            throw new Error (error);
+        }
+        
+        return key;
+    }
+
+
+    const handleAction = async(formData: FormData) => {
+        
+    }
+
     return (
-        <form action={fromAction}>
+        <form action={handleAction}>
             <PageBreadcrumbNav pageTitle="Add Item" path="inventory\add-item"/>
             <div className="flex flex-col gap-6">
                 <ComponentsCard title="Information">
@@ -121,7 +153,7 @@ export default function AddItemFrom() {
                                     <Dropzone 
                                         maxSize={TOTAL_SIZE_OF_IMAGES_BYTES} 
                                         maxFiles={MAX_IMAGE_FILES}>
-                                    {(files) => <GalleryCard files={files}/>}
+                                    {(files) => <GalleryCard files={files} onImageChange={handleImageChange}/>}
                                     </Dropzone>
                                 </ComponentsCard>
                             </div>
