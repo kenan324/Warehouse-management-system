@@ -39,8 +39,8 @@ export const imageService = {
 
 
     async uploadImageToCloud(id: string, buffer: Buffer, type: string, imageID: string): Promise<void> {
-    
-        const key = `images/${imageID}/${id}` 
+        const fileExtension = type.split("/")[1];
+        const key = `images/${imageID}/${id}.${fileExtension}` 
         const command = new PutObjectCommand({
            Bucket: storageBucket,
            Key: key,
