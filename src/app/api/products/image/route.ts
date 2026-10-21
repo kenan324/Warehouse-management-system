@@ -8,6 +8,7 @@ export async function PUT(request: NextRequest) {
     try{
         const body = await request.json();
         const validation = imageSchema.safeParse({
+            id: body.id,
             name: body.name,
             filetype: body.filetype,
             size: body.size,
@@ -45,10 +46,11 @@ export async function POST(request: NextRequest){
 
         const file = formData.get("file") as File;
         const id = formData.get("id") as string;
+        const imageID = formData.get("imageID") as string;
         //for uploading a s3 bucket you need to change the File object to binary;
         const buffer = Buffer.from(await file.arrayBuffer());
 
-        await imageService.uploadImageToCloud(id, buffer, file.type);
+        await imageService.uploadImageToCloud(id, buffer, file.type, imageID);
         return NextResponse.json({status: 200})
     }catch{
         return NextResponse.json(

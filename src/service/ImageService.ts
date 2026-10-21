@@ -13,10 +13,11 @@ type ReturnURLResponse = {
 export const imageService = {
     
     async createSignedUrl(data: CreateImageSchemaType): Promise<ReturnURLResponse> {
-        const id = crypto.randomUUID()
+        const id = crypto.randomUUID();
+        const key = `images/${data.id}/${id}`;
         const command = new PutObjectCommand({
            Bucket: storageBucket,
-           Key: `images/${id}`,
+           Key: key,
            ContentType: data.filetype,
            ContentLength: data.size,
         });
@@ -37,9 +38,9 @@ export const imageService = {
     },
 
 
-    async uploadImageToCloud(id: string, buffer: Buffer, type: string): Promise<void> {
+    async uploadImageToCloud(id: string, buffer: Buffer, type: string, imageID: string): Promise<void> {
     
-        const key = `images/${id}` 
+        const key = `images/${imageID}/${id}` 
         const command = new PutObjectCommand({
            Bucket: storageBucket,
            Key: key,

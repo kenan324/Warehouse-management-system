@@ -71,11 +71,12 @@ export default function AddItemFrom() {
     }, [])
 
 
-    async function generatePresignedURL(file: File){
+    async function generatePresignedURL(file: File, imageID: string){
        
         const responsePresignedURL = await fetch("api/products/image", {
             method: 'PUT',
             body: JSON.stringify({
+                id: imageID,
                 name: file.name,
                 filetype: file.type,
                 size: file.size,
@@ -90,11 +91,12 @@ export default function AddItemFrom() {
         return {key, id};
     }
 
-    async function uploadImage(file: File ,id:  string) {
+    async function uploadImage(file: File ,id:  string, imageID: string) {
 
         const formdata =  new FormData();
         formdata.append("file", file);
         formdata.append("id", id);
+        formdata.append("imageID", imageID)
 
         const responseUploadImage = await fetch("api/products/image", {
             method: 'POST',
@@ -110,12 +112,13 @@ export default function AddItemFrom() {
     const handleAction = async(formData: FormData) => {
         
 
-        
+        const imageID = crypto.randomUUID()
+
         const result = await Promise.allSettled(
             arrayOfImages.map(async (image) => {
-                const { key, id } = await generatePresignedURL(image.File);
+                const { key, id } = await generatePresignedURL(image.File, imageID);
 
-                await uploadImage(image.File, image.id);
+                await uploadImage(image.File, image.id, imageID);
             })
         );
         // to do change the error handle 
