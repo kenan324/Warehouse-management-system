@@ -19,6 +19,7 @@ export const itemSchema = z.object({
         vendor: z.string().max(50).optional(),
         brand: z.string().max(50).optional(),
         description: z.string().max(300).optional(),
+        imagesID: z.string().optional(),
     }).optional(),
 
     physicalInfo: z.object({
