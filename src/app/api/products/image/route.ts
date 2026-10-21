@@ -4,7 +4,7 @@ import { imageService } from "@/service/ImageService";
 
 
 
-export async function POST(request: NextRequest) {
+export async function PUT(request: NextRequest) {
     try{
         const body = await request.json();
         const validation = imageSchema.safeParse({
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 } 
 
 
-export async function PUT(request: NextRequest){
+export async function POST(request: NextRequest){
     try{
         const formData = await request.formData();
 

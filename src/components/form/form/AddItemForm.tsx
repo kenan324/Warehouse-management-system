@@ -74,7 +74,7 @@ export default function AddItemFrom() {
     async function generatePresignedURL(file: File){
        
         const responsePresignedURL = await fetch("api/products/image", {
-            method: 'POST',
+            method: 'PUT',
             body: JSON.stringify({
                 name: file.name,
                 filetype: file.type,
@@ -97,7 +97,7 @@ export default function AddItemFrom() {
         formdata.append("id", id);
 
         const responseUploadImage = await fetch("api/products/image", {
-            method: 'PUT',
+            method: 'POST',
             body: formdata
         });
         const { error } = await responseUploadImage.json(); 
