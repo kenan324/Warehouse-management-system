@@ -4,7 +4,7 @@ import GalleryCard from "@/components/components-cards/GalleryCard";
 import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
-import { useActionState, useCallback, useEffect, useState } from "react";
+import { startTransition, useActionState, useCallback, useEffect, useState } from "react";
 import { submitActionFrom } from "@/action/item-action";
 import { initialActionState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
@@ -119,6 +119,11 @@ export default function AddItemFrom() {
                 const { key, id } = await generatePresignedURL(image.File, imageID);
 
                 await uploadImage(image.File, image.id, imageID);
+                return { 
+                    ...image,
+                    key,
+                    id,
+                }
             })
         );
         // to do change the error handle 
@@ -127,7 +132,27 @@ export default function AddItemFrom() {
         if (error.length > 0){
             console.log(`${error.length} failed`, error);
         }
-        
+
+        ///need to filter all of the vales from status and failed images
+
+        const updatedImages = result.flatMap((r) => 
+        r.status === "fulfilled" ? [r.value] : [])
+
+        updatedImages.forEach((image) => {
+            const img = {
+                id: image.id,
+                name: image.name,
+                key: image.key,
+                type: image.File.type, // TO do change it to type 
+            };
+            formData.append("images", JSON.stringify(img));
+        });
+
+        formData.append("imagesID", imageID);
+
+        startTransition(() => {
+            fromAction(formData);
+        });
     }
 
     return (
