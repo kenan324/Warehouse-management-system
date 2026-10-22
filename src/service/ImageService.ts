@@ -6,18 +6,21 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { doc, setDoc } from "firebase/firestore";
 
-type ReturnURLResponse = {
-    presignedURL: string;
-    id: string;
+
+type uploadImageType = {
+    id: string, 
+    Buffer: Buffer, 
+    type: string, 
+    imageID: string
 }
 
 const COLLECTION = "/images";
 
 export const imageService = {
     
-    async createSignedUrl(data: CreateImageSchemaType): Promise<ReturnURLResponse> {
-        const id = crypto.randomUUID();
-        const key = `images/${data.id}/${id}`;
+    async createSignedUrl(data: CreateImageSchemaType): Promise<string> {
+
+        const key = `images/${data.imagesID}/${data.id}`;
         const command = new PutObjectCommand({
            Bucket: storageBucket,
            Key: key,
@@ -30,10 +33,7 @@ export const imageService = {
             expiresIn: 300
             });
 
-            return {
-                presignedURL: presignedURL,
-                id: id, 
-            };
+            return presignedURL;
 
         } catch(error){
             throw new Error("Failed to create upload url") 
@@ -41,14 +41,14 @@ export const imageService = {
     },
 
 
-    async uploadImageToCloud(id: string, buffer: Buffer, type: string, imageID: string): Promise<void> {
-        const fileExtension = type.split("/")[1];
-        const key = `images/${imageID}/${id}.${fileExtension}` 
+    async uploadImageToCloud(data :uploadImageType): Promise<void> {
+        const fileExtension = data.type.split("/")[1];
+        const key = `images/${data.imageID}/${data.id}.${fileExtension}` 
         const command = new PutObjectCommand({
            Bucket: storageBucket,
            Key: key,
-           Body: buffer,
-           ContentType: type, 
+           Body: data.Buffer,
+           ContentType: data.type, 
         });
 
         try{

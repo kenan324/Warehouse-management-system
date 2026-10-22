@@ -8,6 +8,7 @@ export async function PUT(request: NextRequest) {
     try{
         const body = await request.json();
         const validation = imageSchema.safeParse({
+            imagesID: body.imagesID,
             id: body.id,
             name: body.name,
             filetype: body.filetype,
@@ -20,7 +21,7 @@ export async function PUT(request: NextRequest) {
             { status: 501 });
         } 
 
-        const {presignedURL, id} = await imageService.createSignedUrl(validation.data);
+        const presignedURL = await imageService.createSignedUrl(validation.data);
 
         if(!presignedURL){
             return NextResponse.json(
@@ -29,7 +30,7 @@ export async function PUT(request: NextRequest) {
             )
         }
 
-        return NextResponse.json({key: presignedURL, id:id}, { status: 200})
+        return NextResponse.json({key: presignedURL}, { status: 200})
 
     } catch {
             return NextResponse.json(
@@ -43,14 +44,20 @@ export async function PUT(request: NextRequest) {
 export async function POST(request: NextRequest){
     try{
         const formData = await request.formData();
-
+        
+        
         const file = formData.get("file") as File;
-        const id = formData.get("id") as string;
-        const imageID = formData.get("imageID") as string;
-        //for uploading a s3 bucket you need to change the File object to binary;
-        const buffer = Buffer.from(await file.arrayBuffer());
 
-        await imageService.uploadImageToCloud(id, buffer, file.type, imageID);
+        const data = { 
+            Buffer: Buffer.from(await file.arrayBuffer()),
+            id: formData.get("id") as string,
+            imageID: formData.get("imageID") as string,
+            type: file.type,
+        }
+
+        //for uploading a s3 bucket you need to change the File object to binary;
+        
+        await imageService.uploadImageToCloud(data);
         return NextResponse.json({status: 200})
     }catch{
         return NextResponse.json(

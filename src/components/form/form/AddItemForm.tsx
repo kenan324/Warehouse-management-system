@@ -71,24 +71,25 @@ export default function AddItemFrom() {
     }, [])
 
 
-    async function generatePresignedURL(file: File, imageID: string){
+    async function generatePresignedURL(file: File, id: string, productImagesID: string){
        
         const responsePresignedURL = await fetch("api/products/image", {
             method: 'PUT',
             body: JSON.stringify({
-                id: imageID,
+                imagesID: productImagesID,
+                id: id,
                 name: file.name,
                 filetype: file.type,
                 size: file.size,
             }),   
         });
-        const { key, id ,error } = await responsePresignedURL.json(); 
+        const { key, error } = await responsePresignedURL.json(); 
 
         if (!responsePresignedURL.ok){
             throw new Error (error);
         }
         
-        return {key, id};
+        return key;
     }
 
     async function uploadImage(file: File ,id:  string, imageID: string) {
@@ -112,17 +113,16 @@ export default function AddItemFrom() {
     const handleAction = async(formData: FormData) => {
         
 
-        const imageID = crypto.randomUUID()
+        const productImagesID = crypto.randomUUID()
 
         const result = await Promise.allSettled(
             arrayOfImages.map(async (image) => {
-                const { key, id } = await generatePresignedURL(image.File, imageID);
+                const key = await generatePresignedURL(image.File, image.id, productImagesID);
 
-                await uploadImage(image.File, image.id, imageID);
+                await uploadImage(image.File, image.id, productImagesID);
                 return { 
                     ...image,
                     key,
-                    id,
                 }
             })
         );
@@ -143,12 +143,12 @@ export default function AddItemFrom() {
                 id: image.id,
                 name: image.name,
                 key: image.key,
-                type: image.File.type, // TO do change it to type 
+                type: image.type,
             };
             formData.append("images", JSON.stringify(img));
         });
 
-        formData.append("imagesID", imageID);
+        formData.append("imagesID", productImagesID);
 
         startTransition(() => {
             fromAction(formData);
