@@ -1,6 +1,7 @@
 
 
-import { ReactNode, useCallback, useState } from "react";
+import { TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
+import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { twMerge } from "tailwind-merge";
 
@@ -19,9 +20,9 @@ const Dropzone:React.FC<DropzoneProps> = ({
     maxSize,
 }) => {
 
-    const [files, setFiles] = useState<File[]>([])
+    const [files, setFiles] = useState<File[]>([]);
 
-    const dataFormat = 1000000; //MB
+    const dataFormat = TOTAL_SIZE_OF_IMAGES_BYTES;
 
     const onDrop = useCallback( (acceptedFiles: File[]) => {
         if (acceptedFiles.length) {
