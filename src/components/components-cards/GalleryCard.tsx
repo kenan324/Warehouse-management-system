@@ -1,13 +1,12 @@
 "use client"
-import { FC, useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ImageFile } from "@/type/image-types";
 import GalleryModal from "./modal/galleryModal/GalleryModal";
-import { file, uuid } from "zod";
 
 
 interface GalleryCardProp {
-    files : File[];
+    files : ImageFile[];
     onImageChange?: (images: ImageFile[]) => void;
 }
 
@@ -23,15 +22,13 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
  
     useEffect(() => {
         const imageFile: ImageFile[] = files.map((file) => ({
-            id: crypto.randomUUID(),
-            File: file,
-            name: file.name,
-            previewURL: URL.createObjectURL(file),
+            ...file,
+            previewURL: URL.createObjectURL(file.File),
         }))
         setArrayOfImages(imageFile);
         setImage(imageFile[0]);
         // remove preview from object to clean up memory 
-        return () => imageFile.forEach((file) => URL.revokeObjectURL(file.previewURL))
+        return () => imageFile.forEach((file) => URL.revokeObjectURL(file.previewURL!))
     }, [files]);
 
     useEffect(() => {

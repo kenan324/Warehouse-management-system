@@ -1,13 +1,14 @@
 
 
 import { TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
+import { ImageFile } from "@/type/image-types";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
 import { twMerge } from "tailwind-merge";
 
 interface DropzoneProps {
     className?: string;
-    children: (files: File[]) => React.ReactNode;
+    children: (files: ImageFile[]) => React.ReactNode;
     maxSize: number;
     maxFiles: number;
 }
@@ -20,17 +21,24 @@ const Dropzone:React.FC<DropzoneProps> = ({
     maxSize,
 }) => {
 
-    const [files, setFiles] = useState<File[]>([]);
+    const [files, setFiles] = useState<ImageFile[]>([]);
 
     const dataFormat = TOTAL_SIZE_OF_IMAGES_BYTES;
 
     const onDrop = useCallback( (acceptedFiles: File[]) => {
         if (acceptedFiles.length) {
-            const addFiles = (previousFile: File[]) => [
+            
+            const imageFile: ImageFile[] = acceptedFiles.map((file) => ({
+                id: crypto.randomUUID(),
+                File: file,
+                name: file.name,
+                type: file.type,
+            }));         
+    
+            setFiles((previousFile) => [
                 ...previousFile,
-                ...acceptedFiles
-            ]
-            setFiles(addFiles)
+                ...imageFile
+            ]);
         
         } 
     }, [setFiles]);
