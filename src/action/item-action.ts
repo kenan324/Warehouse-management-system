@@ -5,6 +5,8 @@ import { itemService } from "@/service/ItemService";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ActionResult } from "next/dist/shared/lib/app-router-types";
+import { UploadImageFileInputType } from "@/type/image-types";
+import { imageService } from "@/service/ImageService";
 
 
 const trim = (val: FormDataEntryValue | null)
@@ -16,7 +18,14 @@ const trim = (val: FormDataEntryValue | null)
 };
 
 // this function is used for filtering undefined values that
-// user enters 
+// user enters
+const parse = <T>(val: FormDataEntryValue[]) => {
+    return val
+        .filter((val): val is string => typeof val === "string")
+        .map((val) => JSON.parse(val) as T)
+}
+// filters away a string form formdata and parse remaining 
+// JSON string
 function filterUndefinedValues<T extends Record<string, any>>(
     obj: T
 ): Record<string, any> { 
@@ -56,7 +65,8 @@ function getFormData (formData: FormData) {
             productInfo: {
                 vendor: trim(formData.get('vendor') as string),
                 brand: trim(formData.get('brand') as string),
-                description: trim(formData.get('description') as string)
+                description: trim(formData.get('description') as string),
+                imagesID: trim(formData.get('imagesID') as string),
             },
             
             physicalInfo: {
@@ -74,6 +84,7 @@ export async function submitActionFrom(
 ): Promise<ActionResult> {
     
     const data = getFormData(formData);
+    const images = parse<UploadImageFileInputType>(formData.getAll("images"));
 
     const parsed = createItemSchema.safeParse(data);
     if(!parsed.success){
@@ -83,9 +94,17 @@ export async function submitActionFrom(
             fieldErrors: parsed.error.flatten().fieldErrors,
         }
     }
-
+    const imageID = parsed.data.productInfo?.imagesID;
+    if (!imageID){
+        return {
+            success: false,
+            error: "Input invalid"
+        }
+    }
+   
     try {
         await itemService.create(parsed.data);
+        await imageService.create(images, imageID);
     } catch (err){
         return{
             success: false,

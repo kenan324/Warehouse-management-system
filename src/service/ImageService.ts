@@ -1,14 +1,17 @@
+import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
+import { UploadImageFileInputType } from "@/type/image-types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { NextResponse } from "next/server";
-import { File } from "zod/v4/core";
+import { doc, setDoc } from "firebase/firestore";
 
 type ReturnURLResponse = {
     presignedURL: string;
     id: string;
 }
+
+const COLLECTION = "/images";
 
 export const imageService = {
     
@@ -56,5 +59,15 @@ export const imageService = {
         
     },
 
+
+    async create(data: UploadImageFileInputType[], id: string): Promise<void> {
+        try {
+            await setDoc(doc(db, COLLECTION, id), {
+                data : data
+            });
+        } catch (error) {
+            throw error;
+        }
+    },
 
 }
