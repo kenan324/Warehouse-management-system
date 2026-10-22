@@ -5,7 +5,7 @@ export interface ImageFile {
     key?: string;
     name: string;
     type: string;
-    previewURL: string;
+    previewURL?: string;
 }
 export type UploadImageFileInputType = Omit<ImageFile, 'previewURL' | 'File'>
 export type CreateImageFileInputType = Omit<ImageFile, 'id'>;
