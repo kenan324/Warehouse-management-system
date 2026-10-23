@@ -17,6 +17,7 @@ import Dropzone from "@/components/ui/Dropzone/Dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
 import { ImageFile } from "@/type/image-types";
 import { useImage } from "@/hook/Form-Hook/useImage";
+import { useFormStatus } from "react-dom";
 
 
 const options: Option[]= [
@@ -72,7 +73,7 @@ export default function AddItemFrom() {
         uploadImage,
         handleImageChange,
     } = useImage();
-
+    
 
     const handleAction = async(formData: FormData) => {
         
@@ -117,6 +118,17 @@ export default function AddItemFrom() {
         startTransition(() => {
             fromAction(formData);
         });
+    }
+
+    
+    function SubmitButton({fromValid}: {fromValid: boolean}) {
+        const { pending } = useFormStatus();
+
+        return (
+            <Button type="submit" disabled={fromValid || pending}>
+                Submit
+            </Button>
+        )
     }
 
     return (
@@ -254,9 +266,7 @@ export default function AddItemFrom() {
                     </Textarea>
                 </ComponentsCard>
             </div>
-            <Button type="submit" disabled={!fromValid}>
-                Select
-            </Button>
+            <SubmitButton fromValid={!fromValid}></SubmitButton>
         </form>
     );
 }
