@@ -40,12 +40,13 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                     id: crypto.randomUUID(),
                     File: file,
                     name: file.name,
+                    type: file.type,
                     previewURL: URL.createObjectURL(file),
                 }))
 
                 setArrayOfImages((prev) => [...imageFile, ...prev ])
                 // to do refactor assign preview object 
-                return () => arrayOfImages.forEach((file) => URL.revokeObjectURL(file.previewURL));
+                return () => arrayOfImages.forEach((file) => URL.revokeObjectURL(file.previewURL!));
             }
         },
     [setArrayOfImages]
@@ -151,7 +152,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
                                 
                             >
                                 <Image 
-                                src={img.previewURL}
+                                src={img.previewURL!}
                                 alt={img.name}
                                 fill
                                 className="h-full w-full  object-cover "
