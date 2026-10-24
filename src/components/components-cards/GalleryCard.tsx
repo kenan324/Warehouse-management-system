@@ -88,6 +88,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
     return (
         <div className="flex flex-col w-full max-w-xl items-center justify-center rounded-2xl">
             <button 
+            type="button"
             onClick={() => setIsModalOpen(true)}
             >
                 Modal
