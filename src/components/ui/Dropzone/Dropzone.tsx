@@ -23,7 +23,7 @@ const Dropzone:React.FC<DropzoneProps> = ({
 
     const [files, setFiles] = useState<ImageFile[]>([]);
 
-    const dataFormat = TOTAL_SIZE_OF_IMAGES_BYTES;
+    const dataFormat = 1000 * 1000; // megabytes
 
     const onDrop = useCallback( (acceptedFiles: File[]) => {
         if (acceptedFiles.length) {
