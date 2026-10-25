@@ -6,7 +6,6 @@ export function useImage() {
 
     const [arrayOfImages, setArrayOfImages] = useState<ImageFile[]>([])
     const handleImageChange = useCallback((images: ImageFile[]) => {
-        if(!images.length) return;
         setArrayOfImages(images);
     }, [])
 
