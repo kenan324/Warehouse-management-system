@@ -7,20 +7,12 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { doc, setDoc } from "firebase/firestore";
 
 
-type uploadImageType = {
-    id: string, 
-    Buffer: Buffer, 
-    type: string, 
-    imageID: string
-}
-
 const COLLECTION = "/images";
 
 export const imageService = {
     
-    async createSignedUrl(data: CreateImageSchemaType): Promise<string> {
+    async createSignedUrl(data: CreateImageSchemaType, key: string): Promise<string> {
 
-        const key = `images/${data.imagesID}/${data.id}`;
         const command = new PutObjectCommand({
            Bucket: storageBucket,
            Key: key,
@@ -40,24 +32,6 @@ export const imageService = {
         }
     },
 
-
-    async uploadImageToCloud(data :uploadImageType): Promise<void> {
-        const fileExtension = data.type.split("/")[1];
-        const key = `images/${data.imageID}/${data.id}.${fileExtension}` 
-        const command = new PutObjectCommand({
-           Bucket: storageBucket,
-           Key: key,
-           Body: data.Buffer,
-           ContentType: data.type, 
-        });
-
-        try{
-            await s3.send(command);
-        } catch(error){
-            throw new Error("Failed to upload Image to cloud") 
-        }
-        
-    },
 
 
     async create(data: UploadImageFileInputType[], id: string): Promise<void> {

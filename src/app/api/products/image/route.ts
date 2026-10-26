@@ -21,7 +21,11 @@ export async function PUT(request: NextRequest) {
             { status: 501 });
         } 
 
-        const presignedURL = await imageService.createSignedUrl(validation.data);
+        const data = validation.data;
+        const fileExtension = data.filetype.split("/")[1];
+        const key = `images/${data.imagesID}/${data.id}.${fileExtension}`;
+
+        const presignedURL = await imageService.createSignedUrl(validation.data, key);
 
         if(!presignedURL){
             return NextResponse.json(
@@ -30,7 +34,7 @@ export async function PUT(request: NextRequest) {
             )
         }
 
-        return NextResponse.json({key: presignedURL}, { status: 200})
+        return NextResponse.json({presignedUrl: presignedURL, key: key}, { status: 200})
 
     } catch {
             return NextResponse.json(
@@ -40,29 +44,3 @@ export async function PUT(request: NextRequest) {
     } 
 } 
 
-
-export async function POST(request: NextRequest){
-    try{
-        const formData = await request.formData();
-        
-        
-        const file = formData.get("file") as File;
-
-        const data = { 
-            Buffer: Buffer.from(await file.arrayBuffer()),
-            id: formData.get("id") as string,
-            imageID: formData.get("imageID") as string,
-            type: file.type,
-        }
-
-        //for uploading a s3 bucket you need to change the File object to binary;
-        
-        await imageService.uploadImageToCloud(data);
-        return NextResponse.json({status: 200})
-    }catch{
-        return NextResponse.json(
-            {error:"Server PUT Error"}, 
-            {status: 500}
-        );
-    }
-}
