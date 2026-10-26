@@ -34,9 +34,9 @@ export const imageService = {
 
 
 
-    async create(data: UploadImageFileInputType[], id: string): Promise<void> {
+    async create(data: UploadImageFileInputType[], imagesID: string): Promise<void> {
         try {
-            await setDoc(doc(db, COLLECTION, id), {
+            await setDoc(doc(db, COLLECTION, imagesID), {
                 data : data
             });
         } catch (error) {

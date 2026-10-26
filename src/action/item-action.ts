@@ -94,8 +94,8 @@ export async function submitActionFrom(
             fieldErrors: parsed.error.flatten().fieldErrors,
         }
     }
-    const imageID = parsed.data.productInfo?.imagesID;
-    if (!imageID){
+    const imagesID = parsed.data.productInfo?.imagesID;
+    if (!imagesID){
         return {
             success: false,
             error: "Input invalid"
@@ -104,7 +104,7 @@ export async function submitActionFrom(
    
     try {
         await itemService.create(parsed.data);
-        await imageService.create(images, imageID);
+        await imageService.create(images, imagesID);
     } catch (err){
         return{
             success: false,
