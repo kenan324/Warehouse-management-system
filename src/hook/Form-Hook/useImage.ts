@@ -9,45 +9,46 @@ export function useImage() {
         setArrayOfImages(images);
     }, [])
 
-    async function generatePresignedURL(file: File, id: string, productImagesID: string){
+    async function generatePresignedURL(image: ImageFile, productImagesID: string){
        
         const responsePresignedURL = await fetch("api/products/image", {
             method: 'PUT',
             body: JSON.stringify({
                 imagesID: productImagesID,
-                id: id,
-                name: file.name,
-                filetype: file.type,
-                size: file.size,
+                id: image.id,
+                name: image.File.name,
+                filetype: image.File.type,
+                size: image.File.size,
             }),   
         });
-        const { key, error } = await responsePresignedURL.json(); 
+        const { key, presignedUrl, error } = await responsePresignedURL.json(); 
 
         if (!responsePresignedURL.ok){
             throw new Error (error);
         }
         
-        return key;
+        return {
+            presignedUrl,
+            key
+        };
     }
 
-    async function uploadImage(file: File ,id:  string, imageID: string) {
+    async function uploadImage(file: File ,presignedURL: string) {
 
-        const formdata =  new FormData();
-        formdata.append("file", file);
-        formdata.append("id", id);
-        formdata.append("imageID", imageID)
-
-        const responseUploadImage = await fetch("api/products/image", {
-            method: 'POST',
-            body: formdata
+        const responseUploadImage = await fetch(presignedURL, {
+            method: 'PUT',
+            headers: {
+                "Content-type": file.type,
+            },
+            body: file,
         });
-        const { error } = await responseUploadImage.json(); 
 
         if (!responseUploadImage.ok){
-            throw new Error (error);
+            // add response api to find the error reference
+            const error = await responseUploadImage.text(); 
+            throw new Error (`${responseUploadImage.status} : ${error}`);
         }
     }
-
 
     return{
         arrayOfImages,
