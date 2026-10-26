@@ -107,6 +107,7 @@ export default function AddItemFrom() {
             const img = {
                 id: image.id,
                 name: image.name,
+                key: image.key,
                 type: image.type,
             };
             formData.append("images", JSON.stringify(img));
