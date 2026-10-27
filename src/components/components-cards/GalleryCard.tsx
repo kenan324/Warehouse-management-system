@@ -100,7 +100,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
                 alt={image.name}
                 fill
                 unoptimized
-                priority
+                preload
                 sizes="160px"
                 className="object-contain transition-opacity duration-300"
                 />
@@ -122,7 +122,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
                         src={img.previewURL!}
                         alt={img.name}
                         fill
-                        unoptimized
+                        loading="lazy"
                         sizes="80px"
                         className="object-cover"
                         />
