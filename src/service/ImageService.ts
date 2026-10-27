@@ -1,10 +1,10 @@
 import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
-import { UploadImageFileInputType } from "@/type/image-types";
-import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { ImageFile, UploadImageFileInputType } from "@/type/image-types";
+import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { doc, setDoc } from "firebase/firestore";
+import { doc, getDoc, setDoc } from "firebase/firestore";
 
 
 const COLLECTION = "/images";
@@ -32,8 +32,6 @@ export const imageService = {
         }
     },
 
-
-
     async create(data: UploadImageFileInputType[], imagesID: string): Promise<void> {
         try {
             await setDoc(doc(db, COLLECTION, imagesID), {
@@ -43,5 +41,42 @@ export const imageService = {
             throw error;
         }
     },
+
+    async getImagesById(id: string | undefined): Promise<ImageFile[] | null>{
+
+        if(!id) return null;
+
+        const docSnap = await getDoc(doc(db,COLLECTION,id));
+
+        if(!docSnap.exists()) throw new Error("Document not found")
+
+        const imageMetadata = docSnap.data() as ImageFile[];
+
+        const result = await Promise.allSettled(
+            imageMetadata.map( async(image) => {
+
+                const command = new GetObjectCommand({
+                    Bucket: storageBucket,
+                    Key: image.key,
+                });
+                const signedURL = await getSignedUrl(s3, command, {
+                expiresIn: 3600
+                });
+
+                return { ...image, previewURL: signedURL}
+            })
+        );
+
+        const err = result.filter((r) => r.status === "rejected");
+
+        if (err.length > 0){
+            console.log(`${err.length} failed`, err);
+        }
+
+        const images = result.flatMap((r) => 
+        r.status === "fulfilled" ? [r.value] : []);
+
+        return images;
+    }
 
 }

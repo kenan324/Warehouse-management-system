@@ -15,6 +15,8 @@ import { Item } from "@/type/item-types";
 import { updateActionFrom } from "@/action/item-action";
 import { getSelectedOption } from "@/utils/options/options";
 import Textarea from "../textarea/Textarea";
+import { useImage } from "@/hook/Form-Hook/useImage";
+import { ImageFile } from "@/type/image-types";
 
 const options: Option[]= [
     {
@@ -49,7 +51,14 @@ const options: Option[]= [
     },
 ];
 
-export default function EditFrom({ id, item }: { id: string; item: Item; }) {
+interface EditFromProp { 
+    id: string; 
+    item: Item; 
+    images: ImageFile[] | null;
+}
+
+export default function EditFrom(
+    { id, item, images }: EditFromProp) {
 
     const [state, formAction] = useActionState(
         updateActionFrom.bind(null, id),
@@ -137,7 +146,7 @@ export default function EditFrom({ id, item }: { id: string; item: Item; }) {
                         <div className="flex flex-col gap-2">
                             <div className="flex flex-col items-center">
                                 <ComponentsCard title="Picture" className="m-0 w-130 h-auto">
-                                    <GalleryCard />
+                                    <GalleryCard files={images}/>
                                 </ComponentsCard>
                             </div>
                         </div>

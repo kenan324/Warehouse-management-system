@@ -1,4 +1,6 @@
 import EditFrom from "@/components/form/form/EditItemForm";
+import { imageSchema } from "@/schemas/image-schema";
+import { imageService } from "@/service/ImageService";
 import { itemService } from "@/service/ItemService";
 import { redirect } from "next/navigation";
 
@@ -16,7 +18,11 @@ export default async function EditItem({
     };
     
     const item = await itemService.getById(id);
+
+    const imagesId = item.productInfo?.imagesID;
+
+    const images = await imageService.getImagesById(imagesId);
     return (
-       <EditFrom id={ id } item={ item }/>
+       <EditFrom id={ id } item={ item } images={ images }/>
     );
 }
