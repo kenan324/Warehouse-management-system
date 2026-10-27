@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+const hostname = process.env.S3_HOSTNAME
+
 const nextConfig: NextConfig = { 
   images: {
     remotePatterns: [
+      {
+        protocol: "https",
+        hostname: hostname!,
+        pathname: "/**"
+      },
       {
         protocol: "https",
         hostname: "images.unsplash.com"
