@@ -1,6 +1,7 @@
 
 
 import { TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
+import { useDropzoneHook } from "@/hook/Dropzone-hook/useDropzone";
 import { ImageFile } from "@/type/image-types";
 import { useCallback, useState } from "react";
 import { useDropzone } from "react-dropzone";
@@ -22,26 +23,13 @@ const Dropzone:React.FC<DropzoneProps> = ({
 }) => {
 
     const [files, setFiles] = useState<ImageFile[]>([]);
-
+    const { createImageObject } = useDropzoneHook({ 
+        images: files,
+        setImages: setFiles
+    });
     const dataFormat = 1000 * 1000; // megabytes
 
-    const onDrop = useCallback( (acceptedFiles: File[]) => {
-        if (acceptedFiles.length) {
-            
-            const imageFile: ImageFile[] = acceptedFiles.map((file) => ({
-                id: crypto.randomUUID(),
-                File: file,
-                name: file.name,
-                type: file.type,
-            }));         
-    
-            setFiles((previousFile) => [
-                ...previousFile,
-                ...imageFile
-            ]);
-        
-        } 
-    }, [setFiles]);
+    const onDrop = createImageObject;
 
     const {
         getRootProps,

@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useDropzone } from "react-dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "../../../../constants/global" 
+import { useDropzoneHook } from "@/hook/Dropzone-hook/useDropzone";
 
 
 interface GalleryModalProps {
@@ -33,24 +34,12 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
 
     //def dropzone component 
 
-    const onDrop = useCallback( (acceptedFiles: File[]) => {
-            if (acceptedFiles.length) {
-                console.log("Accepted files:", acceptedFiles);
-                const imageFile: ImageFile[] = acceptedFiles.map((file) => ({
-                    id: crypto.randomUUID(),
-                    File: file,
-                    name: file.name,
-                    type: file.type,
-                    previewURL: URL.createObjectURL(file),
-                }))
+    const { createImageObject } = useDropzoneHook({
+        images: arrayOfImages,
+        setImages: setArrayOfImages
+    });
 
-                setArrayOfImages((prev) => [...imageFile, ...prev ])
-                // to do refactor assign preview object 
-                return () => arrayOfImages.forEach((file) => URL.revokeObjectURL(file.previewURL!));
-            }
-        },
-    [setArrayOfImages]
-    )
+    const onDrop = createImageObject;
 
     const { open: openDropzone , getInputProps } = useDropzone({
         accept: {
