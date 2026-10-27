@@ -6,7 +6,7 @@ import GalleryModal from "./modal/galleryModal/GalleryModal";
 
 
 interface GalleryCardProp {
-    files : ImageFile[];
+    files : ImageFile[] | null;
     onImageChange?: (images: ImageFile[]) => void;
 }
 
@@ -21,14 +21,9 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
     
  
     useEffect(() => {
-        const imageFile: ImageFile[] = files.map((file) => ({
-            ...file,
-            previewURL: URL.createObjectURL(file.File),
-        }))
-        setArrayOfImages(imageFile);
-        setImage(imageFile[0]);
-        // remove preview from object to clean up memory 
-        return () => imageFile.forEach((file) => URL.revokeObjectURL(file.previewURL!))
+        if(!files) return;
+
+        setArrayOfImages(files);
     }, [files]);
 
     useEffect(() => {
