@@ -144,11 +144,22 @@ export async function updateActionFrom(
 }
 
 export async function deleteItem(
-    id: string
+    id: string,
+    imagesID: string,
 ): Promise<ActionResult> {
 
     try {
+        const exist =  await itemService.itemExist(id)
+        if (!exist){
+            return{
+                success: false,
+                error: "Id does not exist",
+            } 
+        }
         await itemService.delete(id);
+
+        await imageService.delete(imagesID);
+
         revalidatePath('/items');    
         return {success: true};
     } catch (error) {

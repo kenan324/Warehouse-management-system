@@ -2,9 +2,9 @@ import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
 import { ImageFile, UploadImageFileInputType } from "@/type/image-types";
-import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { doc, getDoc, setDoc } from "firebase/firestore";
+import { deleteDoc, doc, getDoc, setDoc } from "firebase/firestore";
 
 
 const COLLECTION = "/images";
@@ -37,6 +37,43 @@ export const imageService = {
             await setDoc(doc(db, COLLECTION, imagesID), {
                 data : data
             });
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async delete(id: string): Promise<void> {
+        if (!id) return;
+        
+        const Prefix = `images/${id}/`
+        try {
+            let Token: string | undefined;
+            do {
+                const list = await s3.send(
+                    new ListObjectsV2Command({
+                        Bucket: storageBucket,
+                        Prefix: Prefix,
+                        ContinuationToken: Token
+                    })
+                );
+
+                const objects = list.Contents ?? [];
+                
+                if (objects.length > 0){
+                    await s3.send(
+                        new DeleteObjectsCommand({
+                            Bucket: storageBucket,
+                            Delete: {
+                                Objects: objects?.map((o) => ({ Key: o.Key! })),
+                                Quiet: false,
+                            }
+                        })
+                    )
+                }
+                
+            } while (Token);
+
+            await deleteDoc(doc(db, COLLECTION, id));
         } catch (error) {
             throw error;
         }

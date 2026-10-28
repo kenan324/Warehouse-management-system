@@ -57,11 +57,12 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
 
     const [items, setItems] = useState<Item[]>(tableItem);
     const router = useRouter();
-    const handleDelete = async (id: string) => {
+
+    const handleDelete = async (item: Item) => {
         const prevItems = items;
 
-        setItems(prev => prev.filter(item => item.id !== id));
-        const result = await deleteItem(id);
+        setItems(prev => prev.filter(item => item.id !== item.id));
+        const result = await deleteItem( item.id, item.productInfo?.imagesID! );
         if(!result.success){
            setItems(prevItems)
         }
@@ -141,7 +142,7 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
                                     className="flex h-10 w-10 items-center justify-center rounded-full! p-0"
                                     size="sm"
                                     variant="outline"
-                                    onClick={()=> handleDelete(item.id!)}
+                                    onClick={()=> handleDelete(item)}
                                     >
                                         <BinIcon className="w-full h-full object-contain"/>
                                     </Button>
