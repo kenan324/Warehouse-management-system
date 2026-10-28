@@ -50,7 +50,9 @@ export const imageService = {
 
         if(!docSnap.exists()) throw new Error("Document not found")
 
-        const imageMetadata = docSnap.data() as ImageFile[];
+        const docData = docSnap.data();
+        //get array from data: array 
+        const imageMetadata: ImageFile[] = docData?.data ?? []; 
 
         const result = await Promise.allSettled(
             imageMetadata.map( async(image) => {
