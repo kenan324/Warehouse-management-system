@@ -19,6 +19,7 @@ export function useDropzoneHook ({
                     File: file,
                     name: file.name,
                     type: file.type,
+                    size: file.size,
                     previewURL: URL.createObjectURL(file),
                 }))
 
