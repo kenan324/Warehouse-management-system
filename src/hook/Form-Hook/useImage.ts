@@ -11,14 +11,14 @@ export function useImage() {
 
     async function generatePresignedURL(image: ImageFile, key: string){
        
-        const responsePresignedURL = await fetch("api/products/image", {
+        const responsePresignedURL = await fetch("/api/products/image", {
             method: 'PUT',
             body: JSON.stringify({
                 key: key,
                 id: image.id,
-                name: image.File.name,
-                filetype: image.File.type,
-                size: image.File.size,
+                name: image.name,
+                filetype: image.type,
+                size: image.size,
             }),   
         });
         const {presignedUrl, error } = await responsePresignedURL.json(); 
