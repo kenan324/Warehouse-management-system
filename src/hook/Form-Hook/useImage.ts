@@ -9,27 +9,26 @@ export function useImage() {
         setArrayOfImages(images);
     }, [])
 
-    async function generatePresignedURL(image: ImageFile, productImagesID: string){
+    async function generatePresignedURL(image: ImageFile, key: string){
        
         const responsePresignedURL = await fetch("api/products/image", {
             method: 'PUT',
             body: JSON.stringify({
-                imagesID: productImagesID,
+                key: key,
                 id: image.id,
                 name: image.File.name,
                 filetype: image.File.type,
                 size: image.File.size,
             }),   
         });
-        const { key, presignedUrl, error } = await responsePresignedURL.json(); 
+        const {presignedUrl, error } = await responsePresignedURL.json(); 
 
         if (!responsePresignedURL.ok){
             throw new Error (error);
         }
         
         return {
-            presignedUrl,
-            key
+            presignedUrl
         };
     }
 

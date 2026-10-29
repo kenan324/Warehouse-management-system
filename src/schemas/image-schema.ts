@@ -9,7 +9,7 @@ const ACCEPTED_IMAGE_TYPE = [
 ] as const
 
 export const imageSchema = z.object({
-    imagesID: z.string().min(1),
+    key: z.string().min(1),
     id: z.string().min(1),
     name: z.string().min(1),
     filetype: z.enum(ACCEPTED_IMAGE_TYPE),

@@ -8,7 +8,7 @@ export async function PUT(request: NextRequest) {
     try{
         const body = await request.json();
         const validation = imageSchema.safeParse({
-            imagesID: body.imagesID,
+            key: body.key,
             id: body.id,
             name: body.name,
             filetype: body.filetype,
@@ -21,11 +21,8 @@ export async function PUT(request: NextRequest) {
             { status: 501 });
         } 
 
-        const data = validation.data;
-        const fileExtension = data.filetype.split("/")[1];
-        const key = `images/${data.imagesID}/${data.id}.${fileExtension}`;
 
-        const presignedURL = await imageService.createSignedUrl(validation.data, key);
+        const presignedURL = await imageService.createSignedUrl(validation.data, validation.data.key);
 
         if(!presignedURL){
             return NextResponse.json(
@@ -34,7 +31,7 @@ export async function PUT(request: NextRequest) {
             )
         }
 
-        return NextResponse.json({presignedUrl: presignedURL, key: key}, { status: 200})
+        return NextResponse.json({presignedUrl: presignedURL}, { status: 200})
 
     } catch {
             return NextResponse.json(
