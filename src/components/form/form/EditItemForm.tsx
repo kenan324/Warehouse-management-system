@@ -5,7 +5,7 @@ import GalleryCard from "@/components/components-cards/GalleryCard";
 import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import { initialActionState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
 import InputLabel from "@/components/components-cards/InputLabel";
@@ -17,6 +17,7 @@ import { getSelectedOption } from "@/utils/options/options";
 import Textarea from "../textarea/Textarea";
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { ImageFile } from "@/type/image-types";
+import { useFormStatus } from "react-dom";
 
 const options: Option[]= [
     {
@@ -83,9 +84,27 @@ export default function EditFrom(
         })
     }, [item, setForm]);
 
+      
+
+    const handleAction = async(formData: FormData) => {
+        startTransition(() => {
+            formAction(formData);
+        });
+    }
+
+
+    function SubmitButton({fromValid}: {fromValid: boolean}) {
+        const { pending } = useFormStatus();
+
+        return (
+            <Button type="submit" disabled={fromValid || pending}>
+                Submit
+            </Button>
+        )
+    }
 
     return (
-        <form action={formAction}>
+        <form action={handleAction}>
             <PageBreadcrumbNav pageTitle="Edit Item" path="inventory\edit-item"/>
             <div className="flex flex-col gap-6">
                 <ComponentsCard title="Information">
@@ -233,9 +252,7 @@ export default function EditFrom(
                     </Button>
                 </ComponentsCard>
             </div>
-            <Button type="submit" disabled={!fromValid}>
-                Select
-            </Button>
+            <SubmitButton fromValid={!fromValid}></SubmitButton>
         </form>
     );
 }
