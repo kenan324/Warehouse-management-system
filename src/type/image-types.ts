@@ -10,4 +10,4 @@ export interface ImageFile {
 }
 export type UploadImageFileInputType = Omit<ImageFile, 'previewURL' | 'File'>
 export type CreateImageFileInputType = Omit<ImageFile, 'id'>;
-export type UpdateImageFileInputType = Partial<ImageFile>;
+export type UpdateImageFileInputType = Partial<UploadImageFileInputType>;
