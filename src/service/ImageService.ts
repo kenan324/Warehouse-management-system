@@ -1,10 +1,10 @@
 import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
-import { ImageFile, UploadImageFileInputType } from "@/type/image-types";
+import { ImageFile, UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
 import { DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { deleteDoc, doc, getDoc, setDoc } from "firebase/firestore";
+import { deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 
 
 const COLLECTION = "/images";
@@ -36,6 +36,16 @@ export const imageService = {
         try {
             await setDoc(doc(db, COLLECTION, imagesID), {
                 data : data
+            });
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async update(data: UpdateImageFileInputType[], imagesID: string): Promise<void> {
+         try {
+            await updateDoc(doc(db,COLLECTION, imagesID), {
+                data: data,
             });
         } catch (error) {
             throw error;

@@ -5,7 +5,7 @@ import { itemService } from "@/service/ItemService";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ActionResult } from "next/dist/shared/lib/app-router-types";
-import { UploadImageFileInputType } from "@/type/image-types";
+import { UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
 import { imageService } from "@/service/ImageService";
 
 
@@ -114,6 +114,7 @@ export async function submitActionFrom(
     revalidatePath('/items');
     redirect('/stock')
 }
+
 export async function updateActionFrom(
     id: string,
     previousState: ActionResult,
@@ -121,6 +122,9 @@ export async function updateActionFrom(
 ): Promise<ActionResult> {
         
     const data = getFormData(formData);
+    const images = parse<UpdateImageFileInputType>(formData.getAll("images"));
+
+    console.log(images)
     
     const parsed = updateItemSchema.safeParse(data);
     
@@ -131,8 +135,18 @@ export async function updateActionFrom(
             fieldErrors: parsed.error.flatten().fieldErrors,
         }
     }
+
+    const imagesID = parsed.data.productInfo?.imagesID;
+    if (!imagesID){
+        return {
+            success: false,
+            error: "Input invalid"
+        }
+    }
+
     try {
         await itemService.update(parsed.data , id);
+        await imageService.update(images, imagesID);
     } catch (err){
         return{
             success: false,
