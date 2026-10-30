@@ -2,7 +2,7 @@ import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
 import { ImageFile, UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
-import { DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
+import { DeleteObjectCommand, DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 
@@ -52,7 +52,7 @@ export const imageService = {
         }
     },
 
-    async delete(id: string): Promise<void> {
+    async deleteImages(id: string): Promise<void> {
         if (!id) return;
         
         const Prefix = `images/${id}/`

@@ -172,7 +172,7 @@ export async function deleteItem(
         }
         await itemService.delete(id);
 
-        await imageService.delete(imagesID);
+        await imageService.deleteImages(imagesID);
 
         revalidatePath('/items');    
         return {success: true};
