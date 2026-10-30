@@ -75,6 +75,13 @@ export default function EditFrom(
         handleEditTextarea,
     } = useItem();
 
+    const { 
+        arrayOfImages,
+        setArrayOfImages,
+        generatePresignedURL,
+        uploadImage,
+     } = useImage();
+
     useEffect(() => {
             setForm({
             name: item.name ?? "",
@@ -84,12 +91,58 @@ export default function EditFrom(
         })
     }, [item, setForm]);
 
-      
+    function filterImages() {
+        return arrayOfImages.filter((img) => img.File !== undefined);
+    }
 
     const handleAction = async(formData: FormData) => {
+        
+        const productImagesID = item.productInfo?.imagesID ?? crypto.randomUUID();
+
+        const result = await Promise.allSettled(
+            arrayOfImages.map(async (image) => {
+
+                const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+
+                const {presignedUrl} = await generatePresignedURL(image, key);
+                
+                if (image.File)uploadImage(image.File, presignedUrl);
+                
+                    return { 
+                        ...image,
+                        key,
+                    };
+            })
+        );
+        
+        // to do change the error handle 
+        const error = result.filter((r) => r.status === "rejected");
+
+        if (error.length > 0){
+            console.log(`${error.length} failed`, error);
+        }
+
+         const updatedImages = result.flatMap((r) => 
+        r.status === "fulfilled" ? [r.value] : [])
+
+        updatedImages.forEach((image) => {
+            const img = {
+                id: image.id,
+                name: image.name,
+                key: image.key,
+                size: image.size,
+                type: image.type,
+            };
+            
+            formData.append("images", JSON.stringify(img));
+        });
+
+        formData.append("imagesID", productImagesID);
+
         startTransition(() => {
             formAction(formData);
         });
+
     }
 
 
@@ -165,7 +218,7 @@ export default function EditFrom(
                         <div className="flex flex-col gap-2">
                             <div className="flex flex-col items-center">
                                 <ComponentsCard title="Picture" className="m-0 w-130 h-auto">
-                                    <GalleryCard files={images}/>
+                                    <GalleryCard files={images} onImageChange={setArrayOfImages}/> 
                                 </ComponentsCard>
                             </div>
                         </div>

@@ -82,7 +82,10 @@ export default function AddItemFrom() {
 
         const result = await Promise.allSettled(
             arrayOfImages.map(async (image) => {
-            const {key, presignedUrl} = await generatePresignedURL(image, productImagesID);
+            
+            const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+
+            const {presignedUrl} = await generatePresignedURL(image, key);
 
             await uploadImage(image.File, presignedUrl);
                 return { 
@@ -108,6 +111,7 @@ export default function AddItemFrom() {
                 id: image.id,
                 name: image.name,
                 key: image.key,
+                size: image.size,
                 type: image.type,
             };
             formData.append("images", JSON.stringify(img));
