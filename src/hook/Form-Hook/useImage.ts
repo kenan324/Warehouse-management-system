@@ -55,7 +55,7 @@ export function useImage() {
         const parseExistingKey: DeleteImageFileInputType[] = 
             images.filter((img) => img.key).map(({ previewURL, File, ...img}) => img);
 
-        if(!parseExistingKey) return;
+        if(parseExistingKey.length === 0) return;
 
         const responsePresignedURL = await fetch("/api/products/image", {
             method: 'DELETE',

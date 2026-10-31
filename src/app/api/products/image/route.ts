@@ -51,7 +51,7 @@ export async function DELETE(request: NextRequest) {
             )
         }
 
-        if (imagesID!){
+        if (!imagesID){
             return NextResponse.json(
             {error: "imagesId does not exist"},
             {status: 400}
