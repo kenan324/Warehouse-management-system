@@ -73,6 +73,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
     }) => {
         return (
             <button
+                    type="button"
                     onClick={() => {
                         handleMove(direction);
                     }}
