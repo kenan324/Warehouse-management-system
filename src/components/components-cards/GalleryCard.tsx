@@ -8,11 +8,13 @@ import GalleryModal from "./modal/galleryModal/GalleryModal";
 interface GalleryCardProp {
     files : ImageFile[] | null;
     onImageChange?: (images: ImageFile[]) => void;
+    imagesID?: string;
 }
 
 const GalleryCard: React.FC<GalleryCardProp> = ({
     files,
-    onImageChange
+    onImageChange,
+    imagesID,
 }) => {
     const [arrayOfImages, setArrayOfImages] = useState<ImageFile[]>([]);
     const [image, setImage] = useState<ImageFile | null> ();
@@ -93,6 +95,7 @@ const GalleryCard: React.FC<GalleryCardProp> = ({
                 onOpenChange={() => setIsModalOpen((prev) => !prev)}
                 images={arrayOfImages}
                 setImages={setArrayOfImages}
+                imagesID={imagesID!}
             />
             <div className="relative h-70 w-full overflow-hidden rounded-xl">
                 <Image 

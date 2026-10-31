@@ -15,6 +15,7 @@ interface GalleryModalProps {
     onOpenChange: (open: boolean) => void;
     images: ImageFile[];
     setImages: React.Dispatch<React.SetStateAction<ImageFile[]>>;
+    imagesID: string;
 }
 
 const GalleryModal: React.FC<GalleryModalProps> = ({
@@ -22,6 +23,7 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
     setImages: setArrayOfImages,
     open,
     onOpenChange,
+    imagesID,
 }) => {
 
     const [image, setImage] = useState<ImageFile | null> ();
@@ -68,6 +70,8 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
     const handleDelete = () => {
         if (!isSelected) return;
         
+        if(!imagesID) return;
+
         deleteImages(isSelected.map((i) => arrayOfImages[i]), imagesID);
     
         setArrayOfImages((prev) => prev.filter((_, index) => !isSelected.includes(index)));

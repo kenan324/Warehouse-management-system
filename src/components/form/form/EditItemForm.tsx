@@ -94,10 +94,11 @@ export default function EditFrom(
     function filterImages() {
         return arrayOfImages.filter((img) => img.File !== undefined);
     }
+    const productImagesID = item.productInfo?.imagesID ?? crypto.randomUUID();
 
     const handleAction = async(formData: FormData) => {
         
-        const productImagesID = item.productInfo?.imagesID ?? crypto.randomUUID();
+        
 
         const result = await Promise.allSettled(
             arrayOfImages.map(async (image) => {
@@ -218,7 +219,7 @@ export default function EditFrom(
                         <div className="flex flex-col gap-2">
                             <div className="flex flex-col items-center">
                                 <ComponentsCard title="Picture" className="m-0 w-130 h-auto">
-                                    <GalleryCard files={images} onImageChange={setArrayOfImages}/> 
+                                    <GalleryCard files={images} onImageChange={setArrayOfImages} imagesID={productImagesID}/> 
                                 </ComponentsCard>
                             </div>
                         </div>
