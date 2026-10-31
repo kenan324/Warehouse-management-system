@@ -7,13 +7,14 @@ import { Button } from "@/components/ui/button";
 import { useDropzone } from "react-dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "../../../../constants/global" 
 import { useDropzoneHook } from "@/hook/Dropzone-hook/useDropzone";
+import { useImage } from "@/hook/Form-Hook/useImage";
 
 
 interface GalleryModalProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     images: ImageFile[];
-    setImages: React.Dispatch<React.SetStateAction<ImageFile[]>>
+    setImages: React.Dispatch<React.SetStateAction<ImageFile[]>>;
 }
 
 const GalleryModal: React.FC<GalleryModalProps> = ({
@@ -52,6 +53,8 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
         maxSize: TOTAL_SIZE_OF_IMAGES_BYTES
     })
 
+    const { deleteImages } = useImage()
+
     const handleAddImage = () => {
         openDropzone();
     }
@@ -64,6 +67,9 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
 
     const handleDelete = () => {
         if (!isSelected) return;
+        
+        deleteImages(isSelected.map((i) => arrayOfImages[i]), imagesID);
+    
         setArrayOfImages((prev) => prev.filter((_, index) => !isSelected.includes(index)));
         setIsSelected([]);
     }

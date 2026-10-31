@@ -3,7 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { imageService } from "@/service/ImageService";
 
 
-
 export async function PUT(request: NextRequest) {
     try{
         const body = await request.json();
@@ -40,4 +39,52 @@ export async function PUT(request: NextRequest) {
         );
     } 
 } 
+
+export async function DELETE(request: NextRequest) {
+     try{
+        const { images, imagesID } = await request.json()
+
+        if (!Array.isArray(images)) {
+            return NextResponse.json(
+            {error: "images does not exist"},
+            {status: 400}
+            )
+        }
+
+        if (imagesID!){
+            return NextResponse.json(
+            {error: "imagesId does not exist"},
+            {status: 400}
+            )
+        }
+
+        const keys = images
+            .map((image) => image.key )
+            .filter(
+                (key) => typeof key === "string" && key.trim() !== ""
+            );
+
+
+        if (keys.length === 0 ) {
+            return NextResponse.json(
+            {error: "keys does not exist"},
+            {status: 400}
+            )
+        }
+
+        await imageService.deleteKeys(keys);
+
+        await imageService.delete(images, imagesID);
+
+        return NextResponse.json({
+            status: 200
+        });
+
+    } catch{
+        return NextResponse.json(
+            { error: "Failed to delete image" },
+            { status: 500 }
+        );
+    }
+}
 

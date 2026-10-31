@@ -1,4 +1,4 @@
-import { ImageFile } from "@/type/image-types";
+import { DeleteImageFileInputType, ImageFile } from "@/type/image-types";
 import { useCallback, useState } from "react";
 
 export function useImage() {
@@ -49,12 +49,35 @@ export function useImage() {
         }
     }
 
+    async function deleteImages(images: ImageFile[], imagesID: string) {
+
+        if(!images) return;
+
+        // parse only images with existing key in database 
+        const parseExistingKey: DeleteImageFileInputType[] = 
+            images.filter((img) => img.key).map(({ previewURL, File, ...img}) => img);
+
+        const responsePresignedURL = await fetch("/api/products/image", {
+            method: 'DELETE',
+            body: JSON.stringify({
+                images: parseExistingKey,
+                imagesID: imagesID,
+            }),   
+        });
+        const { error } = await responsePresignedURL.json(); 
+
+        if (!responsePresignedURL.ok){
+            throw new Error (error);
+        }
+    }
+
     return{
         arrayOfImages,
         setArrayOfImages,
         uploadImage,
         generatePresignedURL,
         handleImageChange,
+        deleteImages,
     }
 }
 

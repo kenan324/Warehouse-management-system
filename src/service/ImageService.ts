@@ -1,10 +1,10 @@
 import { db } from "@/config/firebase";
 import { s3, storageBucket } from "@/config/s3_aws_config";
 import { CreateImageSchemaType} from "@/schemas/image-schema";
-import { ImageFile, UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
+import { DeleteImageFileInputType, ImageFile, UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
 import { DeleteObjectCommand, DeleteObjectsCommand, GetObjectCommand, ListObjectsV2Command, PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
-import { deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
+import { arrayRemove, deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 
 
 const COLLECTION = "/images";
@@ -51,6 +51,39 @@ export const imageService = {
             throw error;
         }
     },
+
+    async deleteKeys(keys: string[]): Promise<void> {
+        try {
+            const command = new DeleteObjectsCommand({
+                Bucket: storageBucket,
+                Delete: {
+                    Objects: keys.map((key) => ({
+                        Key: key,
+                    })),
+                    Quiet: false,
+                },
+            });
+
+            await s3.send(command);
+        } catch (error) {
+            throw new Error(
+                "failed to delete object s3 ", 
+                { cause:error }
+            )
+        }
+    },
+
+    async delete(data: DeleteImageFileInputType[], imagesID: string): Promise<void> {
+        try {
+            console.log(data);
+            await updateDoc(doc(db, `${COLLECTION}/${imagesID}`),
+                {data: arrayRemove(...data)
+            })
+        } catch (error) {
+            throw error;
+        }
+    },
+
 
     async deleteImages(id: string): Promise<void> {
         if (!id) return;
