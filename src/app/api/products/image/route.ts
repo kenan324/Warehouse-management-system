@@ -42,9 +42,9 @@ export async function PUT(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
      try{
-        const { images, imagesID } = await request.json()
+        const { keys, imagesID } = await request.json()
 
-        if (!Array.isArray(images)) {
+        if (!Array.isArray(keys)) {
             return NextResponse.json(
             {error: "images does not exist"},
             {status: 400}
@@ -58,13 +58,6 @@ export async function DELETE(request: NextRequest) {
             )
         }
 
-        const keys = images
-            .map((image) => image.key )
-            .filter(
-                (key) => typeof key === "string" && key.trim() !== ""
-            );
-
-
         if (keys.length === 0 ) {
             return NextResponse.json(
             {error: "keys does not exist"},
@@ -72,9 +65,15 @@ export async function DELETE(request: NextRequest) {
             )
         }
 
-        await imageService.deleteKeys(keys);
+        const currentData =  await imageService.getById(imagesID)
 
-        await imageService.delete(images, imagesID);
+        const updateData = currentData.filter(
+            (img) => !keys.includes(img.key)
+        )
+
+        await imageService.update(updateData,imagesID);
+
+        await imageService.deleteKeys(keys);
 
         return NextResponse.json({
             status: 200

@@ -80,6 +80,7 @@ export default function EditFrom(
         setArrayOfImages,
         generatePresignedURL,
         uploadImage,
+        deleteImages,
         fetchKey,
      } = useImage();
 
@@ -99,13 +100,33 @@ export default function EditFrom(
 
     const handleAction = async(formData: FormData) => {
         
-        if (item.productInfo?.imagesID) {
-            const { keys } = await fetchKey(item.productInfo?.imagesID);
-        }
-        
+        const result = await Promise.allSettled(
+            arrayOfImages.map(async (image) => {
 
+                const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+
+                const {presignedUrl} = await generatePresignedURL(image, key);
+                
+                if (image.File)uploadImage(image.File, presignedUrl);
+                
+                    return { 
+                        ...image,
+                        key,
+                    };
+            })
+        );
         
-        arrayOfImages.forEach((image) => {
+        // to do change the error handle 
+        const error = result.filter((r) => r.status === "rejected");
+
+        if (error.length > 0){
+            console.log(`${error.length} failed`, error);
+        }
+
+         const updatedImages = result.flatMap((r) => 
+        r.status === "fulfilled" ? [r.value] : [])
+
+        updatedImages.forEach((image) => {
             const img = {
                 id: image.id,
                 name: image.name,
@@ -120,9 +141,20 @@ export default function EditFrom(
         formData.append("imagesID", productImagesID);
 
         startTransition(() => {
-            //formAction(formData);
+            formAction(formData);
         });
-        
+
+
+        if (item.productInfo?.imagesID) {
+            const { keys } = await fetchKey(item.productInfo?.imagesID);
+
+            const pendingToDelete = keys.filter(
+                (key) => !arrayOfImages.some((img) => img.key === key)
+            )
+            
+        deleteImages(pendingToDelete, item.productInfo?.imagesID);
+        }
+
     }
     function SubmitButton({fromValid}: {fromValid: boolean}) {
         const { pending } = useFormStatus();
@@ -248,7 +280,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="dimension" >
                                 Dimension
                             </InputLabel>
-                            <Input id="dimension" name="dimension" defaultValue={item?.physicalInfo?.dimension} placeholder="Enter here" min="1" max="20" required
+                            <Input id="dimension" name="dimension" defaultValue={item?.physicalInfo?.dimension} placeholder="Enter here" min="1" max="20" 
                             onChange={handleChange}
                             />
                         </div>

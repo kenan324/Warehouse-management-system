@@ -49,18 +49,16 @@ export function useImage() {
         }
     }
 
-    async function deleteImages(images: ImageFile[], imagesID: string) {
-
-        // parse only images with existing key in database 
-        const parseExistingKey: DeleteImageFileInputType[] = 
-            images.filter((img) => img.key).map(({ previewURL, File, ...img}) => img);
+    async function deleteImages(keys: (string | undefined)[], imagesID: string) {
+ 
+        const parseExistingKey = keys.filter( (key) => key !== undefined )
 
         if(parseExistingKey.length === 0) return;
 
         const responsePresignedURL = await fetch("/api/products/image", {
             method: 'DELETE',
             body: JSON.stringify({
-                images: parseExistingKey,
+                keys: parseExistingKey,
                 imagesID: imagesID,
             }),   
         });
