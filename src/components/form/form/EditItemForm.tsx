@@ -204,7 +204,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="upc">
                                 UPC
                             </InputLabel>
-                            <Input id="upc" name="upc" defaultValue={item?.code?.upc} placeholder="Enter here" min="1" max="20" required
+                            <Input id="upc" name="upc" defaultValue={item?.code?.upc} placeholder="Enter here" min="1" max="20" 
                             onChange={handleChange}
                             />
                         </div>
@@ -226,7 +226,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="ean">
                                 EAN
                             </InputLabel>
-                            <Input id="ean" name="ean" defaultValue={item?.code?.ean} placeholder="Enter here" min="1" max="20" required
+                            <Input id="ean" name="ean" defaultValue={item?.code?.ean} placeholder="Enter here" min="1" max="20" 
                             onChange={handleChange}
                             />
                         </div>
@@ -256,7 +256,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="weight" >
                                 Weight
                             </InputLabel>
-                            <Input id="weight" name="weight" defaultValue={item?.physicalInfo?.weight} placeholder="Enter here" min="1" max="20" required
+                            <Input id="weight" name="weight" defaultValue={item?.physicalInfo?.weight} placeholder="Enter here" min="1" max="20" 
                             onChange={handleChange}
                             />
                         </div>
