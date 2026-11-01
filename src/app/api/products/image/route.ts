@@ -88,3 +88,31 @@ export async function DELETE(request: NextRequest) {
     }
 }
 
+export async function GET(request: NextRequest) {
+    const id = request.nextUrl.searchParams.get("id")
+
+
+    if (!id) {
+        return NextResponse.json(
+        {error: "id does not exist"},
+        {status: 400}
+        );
+    }
+
+    try {
+        const images = await imageService.getById(id);
+
+        if(!images){
+            return NextResponse.json(
+            {error: "images does not exist"},
+            {status: 400}
+            )
+        }
+
+        return NextResponse.json({images: images}, { status: 200})
+
+    } catch (error) {
+        
+    }
+
+}

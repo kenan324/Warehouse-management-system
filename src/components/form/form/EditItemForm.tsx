@@ -80,6 +80,7 @@ export default function EditFrom(
         setArrayOfImages,
         generatePresignedURL,
         uploadImage,
+        fetchKey,
      } = useImage();
 
     useEffect(() => {
@@ -98,35 +99,13 @@ export default function EditFrom(
 
     const handleAction = async(formData: FormData) => {
         
-        
-
-        const result = await Promise.allSettled(
-            arrayOfImages.map(async (image) => {
-
-                const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
-
-                const {presignedUrl} = await generatePresignedURL(image, key);
-                
-                if (image.File)uploadImage(image.File, presignedUrl);
-                
-                    return { 
-                        ...image,
-                        key,
-                    };
-            })
-        );
-        
-        // to do change the error handle 
-        const error = result.filter((r) => r.status === "rejected");
-
-        if (error.length > 0){
-            console.log(`${error.length} failed`, error);
+        if (item.productInfo?.imagesID) {
+            const { keys } = await fetchKey(item.productInfo?.imagesID);
         }
+        
 
-         const updatedImages = result.flatMap((r) => 
-        r.status === "fulfilled" ? [r.value] : [])
-
-        updatedImages.forEach((image) => {
+        
+        arrayOfImages.forEach((image) => {
             const img = {
                 id: image.id,
                 name: image.name,
@@ -141,12 +120,10 @@ export default function EditFrom(
         formData.append("imagesID", productImagesID);
 
         startTransition(() => {
-            formAction(formData);
+            //formAction(formData);
         });
-
+        
     }
-
-
     function SubmitButton({fromValid}: {fromValid: boolean}) {
         const { pending } = useFormStatus();
 

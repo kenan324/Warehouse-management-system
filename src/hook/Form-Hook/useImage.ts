@@ -71,6 +71,22 @@ export function useImage() {
         }
     }
 
+    async function fetchKey(id: string) {
+        
+        const responseFetchImagesById = await fetch(`/api/products/image?id=${encodeURIComponent(id)}`);
+        const {images, error }: {images: ImageFile[], error?: string } = await responseFetchImagesById.json(); 
+
+        if (!responseFetchImagesById.ok){
+            throw new Error (error);
+        }
+        const keys = images.map((img) => img.key);
+
+        return {
+            keys
+        };
+
+    }
+
     return{
         arrayOfImages,
         setArrayOfImages,
@@ -78,6 +94,7 @@ export function useImage() {
         generatePresignedURL,
         handleImageChange,
         deleteImages,
+        fetchKey,
     }
 }
 

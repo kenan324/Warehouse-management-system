@@ -154,6 +154,23 @@ export const imageService = {
         }
     },
 
+    async getById(id: string): Promise<ImageFile[]> {
+        try {
+            const docSnap = await getDoc(doc(db,COLLECTION,id));
+
+            if(!docSnap.exists()) throw new Error("Document not found")
+
+            const docData = docSnap.data();
+            //get array from data: array 
+            const imageMetadata: ImageFile[] = docData?.data ?? []; 
+
+            return imageMetadata;
+        } catch (error) {
+             throw error; 
+        }
+
+    },
+
     async delete(data: DeleteImageFileInputType[], imagesID: string): Promise<void> {
         try {
             console.log(data);
