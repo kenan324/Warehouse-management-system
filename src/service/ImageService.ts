@@ -10,6 +10,8 @@ import { arrayRemove, deleteDoc, doc, getDoc, setDoc, updateDoc } from "firebase
 const COLLECTION = "/images";
 
 export const imageService = {
+
+    //s3
     
     async createSignedUrl(data: CreateImageSchemaType, key: string): Promise<string> {
 
@@ -29,26 +31,6 @@ export const imageService = {
 
         } catch(error){
             throw new Error("Failed to create upload url") 
-        }
-    },
-
-    async create(data: UploadImageFileInputType[], imagesID: string): Promise<void> {
-        try {
-            await setDoc(doc(db, COLLECTION, imagesID), {
-                data : data
-            });
-        } catch (error) {
-            throw error;
-        }
-    },
-
-    async update(data: UpdateImageFileInputType[], imagesID: string): Promise<void> {
-         try {
-            await updateDoc(doc(db,COLLECTION, imagesID), {
-                data: data,
-            });
-        } catch (error) {
-            throw error;
         }
     },
 
@@ -72,18 +54,6 @@ export const imageService = {
             )
         }
     },
-
-    async delete(data: DeleteImageFileInputType[], imagesID: string): Promise<void> {
-        try {
-            console.log(data);
-            await updateDoc(doc(db, `${COLLECTION}/${imagesID}`),
-                {data: arrayRemove(...data)
-            })
-        } catch (error) {
-            throw error;
-        }
-    },
-
 
     async deleteImages(id: string): Promise<void> {
         if (!id) return;
@@ -159,6 +129,39 @@ export const imageService = {
         r.status === "fulfilled" ? [r.value] : []);
 
         return images;
-    }
+    },
 
+
+    //firestore
+
+    async create(data: UploadImageFileInputType[], imagesID: string): Promise<void> {
+        try {
+            await setDoc(doc(db, COLLECTION, imagesID), {
+                data : data
+            });
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async update(data: UpdateImageFileInputType[], imagesID: string): Promise<void> {
+         try {
+            await updateDoc(doc(db,COLLECTION, imagesID), {
+                data: data,
+            });
+        } catch (error) {
+            throw error;
+        }
+    },
+
+    async delete(data: DeleteImageFileInputType[], imagesID: string): Promise<void> {
+        try {
+            console.log(data);
+            await updateDoc(doc(db, `${COLLECTION}/${imagesID}`),
+                {data: arrayRemove(...data)
+            })
+        } catch (error) {
+            throw error;
+        }
+    },
 }
