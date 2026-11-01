@@ -71,8 +71,6 @@ const GalleryModal: React.FC<GalleryModalProps> = ({
         if (!isSelected) return;
         
         if(!imagesID) return;
-
-        deleteImages(isSelected.map((i) => arrayOfImages[i]), imagesID);
     
         setArrayOfImages((prev) => prev.filter((_, index) => !isSelected.includes(index)));
         setIsSelected([]);
