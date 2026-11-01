@@ -18,7 +18,7 @@ export function useItem() {
 
     const [editTextarea, setEditTextarea] = useState(true)
 
-    const fromValid = Object.values(form)
+    const formValid = Object.values(form)
     .filter(value => typeof value === "string")
     // string for now 
     .every(value => value.trim().length > 0);
@@ -39,7 +39,7 @@ export function useItem() {
         form,
         setForm,
         handleChange,
-        fromValid,
+        formValid,
         handleEditTextarea,
         editTextarea,
     }

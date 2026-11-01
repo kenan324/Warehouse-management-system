@@ -68,7 +68,7 @@ export default function EditFrom(
     
     const {
         form,
-        fromValid,
+        formValid,
         setForm,
         handleChange,
         editTextarea,
@@ -156,11 +156,11 @@ export default function EditFrom(
         }
 
     }
-    function SubmitButton({fromValid}: {fromValid: boolean}) {
+    function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
 
         return (
-            <Button type="submit" disabled={fromValid || pending}>
+            <Button type="submit" disabled={formValid || pending}>
                 Submit
             </Button>
         )
@@ -315,7 +315,7 @@ export default function EditFrom(
                     </Button>
                 </ComponentsCard>
             </div>
-            <SubmitButton fromValid={!fromValid}></SubmitButton>
+            <SubmitButton formValid={!formValid}></SubmitButton>
         </form>
     );
 }

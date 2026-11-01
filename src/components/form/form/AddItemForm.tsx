@@ -53,15 +53,15 @@ const options: Option[]= [
     },
 ];
 
-export default function AddItemFrom() {
-    const [state, fromAction] = useActionState(
+export default function AddItemForm() {
+    const [state, formAction] = useActionState(
         submitActionFrom,
         initialActionState
     );
 
     const {
         form,
-        fromValid,
+        formValid,
         setForm,
         handleChange,
     } = useItem();
@@ -101,7 +101,7 @@ export default function AddItemFrom() {
             console.log(`${error.length} failed`, error);
         }
 
-        ///need to filter all of the vales from status and failed images
+        ///need to filter all of the vales form status and failed images
 
         const updatedImages = result.flatMap((r) => 
         r.status === "fulfilled" ? [r.value] : [])
@@ -120,16 +120,16 @@ export default function AddItemFrom() {
         formData.append("imagesID", productImagesID);
 
         startTransition(() => {
-            fromAction(formData);
+            formAction(formData);
         });
     }
 
     
-    function SubmitButton({fromValid}: {fromValid: boolean}) {
+    function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
 
         return (
-            <Button type="submit" disabled={fromValid || pending}>
+            <Button type="submit" disabled={formValid || pending}>
                 Submit
             </Button>
         )
@@ -270,7 +270,7 @@ export default function AddItemFrom() {
                     </Textarea>
                 </ComponentsCard>
             </div>
-            <SubmitButton fromValid={!fromValid}></SubmitButton>
+            <SubmitButton formValid={!formValid}></SubmitButton>
         </form>
     );
 }
