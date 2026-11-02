@@ -94,26 +94,21 @@ export async function submitActionFrom(
         }
     }
     const imagesID = parsed.data.productInfo?.imagesID;
-    if (!imagesID){
-        return {
-            success: false,
-            error: "Input invalid"
-        }
-    }
+
     try {
         await itemService.create(parsed.data);
-        await imageService.create(images, imagesID);
-        return {
-            success: true
+
+        if(imagesID && images){
+            await imageService.create(images, imagesID);
         }
+
+        return { success: true}
     } catch (err){
         return{
             success: false,
             error: "Cannot create new item",
         } 
     };      
-    revalidatePath('/items');
-    redirect('/stock')
 }
 
 export async function updateActionFrom(
