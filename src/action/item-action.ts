@@ -1,10 +1,9 @@
 "use server"
 
-import { createItemSchema, itemSchema, updateItemSchema } from "@/schemas/item-schema";
+import { ActionResult, createItemSchema, itemSchema, updateItemSchema } from "@/schemas/item-schema";
 import { itemService } from "@/service/ItemService";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { ActionResult } from "next/dist/shared/lib/app-router-types";
 import { UpdateImageFileInputType, UploadImageFileInputType } from "@/type/image-types";
 import { imageService } from "@/service/ImageService";
 
@@ -101,10 +100,12 @@ export async function submitActionFrom(
             error: "Input invalid"
         }
     }
-   
     try {
         await itemService.create(parsed.data);
         await imageService.create(images, imagesID);
+        return {
+            success: true
+        }
     } catch (err){
         return{
             success: false,
