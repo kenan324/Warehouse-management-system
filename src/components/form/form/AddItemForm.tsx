@@ -18,6 +18,7 @@ import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global"
 import { ImageFile } from "@/type/image-types";
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { useFormStatus } from "react-dom";
+import { redirect } from "next/navigation";
 
 
 const options: Option[]= [
@@ -73,25 +74,15 @@ export default function AddItemForm() {
         uploadImage,
         handleImageChange,
     } = useImage();
-    
 
-    const handleAction = async(formData: FormData) => {
-        
-
-        const productImagesID = crypto.randomUUID();
+    const pendingUpload = async () => {
 
         const result = await Promise.allSettled(
             arrayOfImages.map(async (image) => {
-            
-            const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
 
-            const {presignedUrl} = await generatePresignedURL(image, key);
+            const {presignedUrl} = await generatePresignedURL(image, image.key!);
 
             await uploadImage(image.File, presignedUrl);
-                return { 
-                    ...image,
-                    key,
-                }
             })
         );
         // to do change the error handle 
@@ -100,31 +91,45 @@ export default function AddItemForm() {
         if (error.length > 0){
             console.log(`${error.length} failed`, error);
         }
+    }
 
-        ///need to filter all of the vales form status and failed images
+    const handleAction = async(formData: FormData) => {
+                
+    const productImagesID = crypto.randomUUID();
 
-        const updatedImages = result.flatMap((r) => 
-        r.status === "fulfilled" ? [r.value] : [])
-
-        updatedImages.forEach((image) => {
-            const img = {
-                id: image.id,
-                name: image.name,
-                key: image.key,
-                size: image.size,
-                type: image.type,
-            };
+        if (arrayOfImages.length !== 0) {
+            arrayOfImages.forEach((image) => {
+                // generate a random key 
+                image.key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+                const img = {
+                    id: image.id,
+                    name: image.name,
+                    key: image.key,
+                    size: image.size,
+                    type: image.type,
+                };
             formData.append("images", JSON.stringify(img));
         });
 
         formData.append("imagesID", productImagesID);
+        }
 
         startTransition(() => {
             formAction(formData);
         });
+
     }
 
-    
+
+    useEffect( () => {
+        if ( state.success ){ 
+
+            // upload image directly to s3 
+            pendingUpload();
+            redirect('/stock')
+        }
+    }, [state])
+
     function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
 
