@@ -18,6 +18,7 @@ import Textarea from "../textarea/Textarea";
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { ImageFile } from "@/type/image-types";
 import { useFormStatus } from "react-dom";
+import { redirect } from "next/navigation";
 
 const options: Option[]= [
     {
@@ -93,6 +94,8 @@ export default function EditFrom(
         })
     }, [item, setForm]);
 
+    const [keys, setKey] = useState<(string | undefined)[]>();
+
     function filterImages() {
         return arrayOfImages.filter((img) => img.File !== undefined);
     }
@@ -100,19 +103,50 @@ export default function EditFrom(
 
     const handleAction = async(formData: FormData) => {
         
+        if(arrayOfImages.length !== 0) {
+            arrayOfImages.forEach((image) => {
+                
+                if (!image.key) {
+                    image.key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+                }
+
+                const img = {
+                    id: image.id,
+                    name: image.name,
+                    key: image.key,
+                    size: image.size,
+                    type: image.type,
+                };
+                
+                formData.append("images", JSON.stringify(img));
+        });
+
+        formData.append("imagesID", productImagesID);
+        }
+
+        if (item.productInfo?.imagesID) {
+        const { keys: fetchKeys } = await fetchKey(item.productInfo?.imagesID);
+        setKey(fetchKeys);
+        }
+
+        startTransition(() => {
+            formAction(formData);
+        });
+    }
+
+
+    const pendingUpload = async () => {
+
+        const upload = arrayOfImages.filter((image) => image.File)
+
         const result = await Promise.allSettled(
-            arrayOfImages.map(async (image) => {
+            upload.map(async (image) => {
 
-                const key = `images/${productImagesID}/${image.id}.${image.type.split("/")[1]}`;
+                const { presignedUrl } = await generatePresignedURL(image, image.key!);
+                
+                uploadImage(image.File, presignedUrl);
 
-                const {presignedUrl} = await generatePresignedURL(image, key);
-                
-                if (image.File)uploadImage(image.File, presignedUrl);
-                
-                    return { 
-                        ...image,
-                        key,
-                    };
+                console.log(image)
             })
         );
         
@@ -123,39 +157,24 @@ export default function EditFrom(
             console.log(`${error.length} failed`, error);
         }
 
-         const updatedImages = result.flatMap((r) => 
-        r.status === "fulfilled" ? [r.value] : [])
-
-        updatedImages.forEach((image) => {
-            const img = {
-                id: image.id,
-                name: image.name,
-                key: image.key,
-                size: image.size,
-                type: image.type,
-            };
-            
-            formData.append("images", JSON.stringify(img));
-        });
-
-        formData.append("imagesID", productImagesID);
-
-        startTransition(() => {
-            formAction(formData);
-        });
-
-
-        if (item.productInfo?.imagesID) {
-            const { keys } = await fetchKey(item.productInfo?.imagesID);
-
-            const pendingToDelete = keys.filter(
+        if (keys && item.productInfo?.imagesID) {
+        const pendingToDelete = keys.filter(
                 (key) => !arrayOfImages.some((img) => img.key === key)
-            )
-            
+            ) 
         deleteImages(pendingToDelete, item.productInfo?.imagesID);
         }
-
     }
+
+    useEffect( () => {
+        console.log(state)
+            if ( state.success ){ 
+               
+                pendingUpload();
+                redirect('/stock')
+            }
+        }, [state])
+
+
     function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
 

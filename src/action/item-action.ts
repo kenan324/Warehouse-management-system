@@ -120,8 +120,6 @@ export async function updateActionFrom(
     const data = getFormData(formData);
     const images = parse<UpdateImageFileInputType>(formData.getAll("images"));
 
-    console.log(images)
-    
     const parsed = updateItemSchema.safeParse(data);
     
     if(!parsed.success){
@@ -133,24 +131,20 @@ export async function updateActionFrom(
     }
 
     const imagesID = parsed.data.productInfo?.imagesID;
-    if (!imagesID){
-        return {
-            success: false,
-            error: "Input invalid"
-        }
-    }
 
     try {
         await itemService.update(parsed.data , id);
+
+        if(imagesID && images){
         await imageService.update(images, imagesID);
+        }
+        return { success: true}
     } catch (err){
         return{
             success: false,
             error: "Cannot update item",
         } 
     };
-    revalidatePath('/items');
-    redirect('/stock');
 }
 
 export async function deleteItem(
