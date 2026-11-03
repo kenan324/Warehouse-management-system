@@ -337,7 +337,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="sellingPrice" >
                                 Selling Price
                             </InputLabel>
-                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00" defaultValue={item.pricingInfo?.sellingPrice}
+                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00" step="0.01" defaultValue={item.pricingInfo?.sellingPrice}
                             onChange={handleChange}
                             />
                         </div>
@@ -346,7 +346,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="costPrice" >
                                 Cost Price
                             </InputLabel>
-                            <NumberField id="costPrice" name="costPrice" placeholder="0.00" defaultValue={item.pricingInfo?.costPrice}
+                            <NumberField id="costPrice" name="costPrice" placeholder="0.00" step="0.01" defaultValue={item.pricingInfo?.costPrice}
                             onChange={handleChange}
                             />
                         </div>
@@ -359,7 +359,7 @@ export default function EditFrom(
                                 <InputLabel htmlFor="inventoryLevel" >
                                     Inventory Level
                                 </InputLabel>
-                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0.00" defaultValue={item.inventoryInfo?.inventoryLevel}
+                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0" defaultValue={item.inventoryInfo?.inventoryLevel}
                                 onChange={handleChange}
                                 />
                             </div>
@@ -367,7 +367,7 @@ export default function EditFrom(
                                 <InputLabel htmlFor="reorderPoint" >
                                 Reorder Point
                                 </InputLabel>
-                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0.00" defaultValue={item.inventoryInfo?.reorderPoint}
+                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0" defaultValue={item.inventoryInfo?.reorderPoint}
                                 onChange={handleChange}
                                 />                                
                             </div>

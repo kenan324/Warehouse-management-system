@@ -286,7 +286,7 @@ export default function AddItemForm() {
                             <InputLabel htmlFor="sellingPrice" >
                                 Selling Price
                             </InputLabel>
-                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00"
+                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00" step="0.01"
                             onChange={handleChange}
                             />
                         </div>
@@ -295,7 +295,7 @@ export default function AddItemForm() {
                             <InputLabel htmlFor="costPrice" >
                                 Cost Price
                             </InputLabel>
-                            <NumberField id="costPrice" name="costPrice" placeholder="0.00"
+                            <NumberField id="costPrice" name="costPrice" placeholder="0.00" step="0.01"
                             onChange={handleChange}
                             />
                         </div>
@@ -308,7 +308,7 @@ export default function AddItemForm() {
                                 <InputLabel htmlFor="inventoryLevel" >
                                     Inventory Level
                                 </InputLabel>
-                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0.00"
+                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0"
                                 onChange={handleChange}
                                 />
                             </div>
@@ -316,7 +316,7 @@ export default function AddItemForm() {
                                 <InputLabel htmlFor="reorderPoint" >
                                 Reorder Point
                                 </InputLabel>
-                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0.00"
+                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0"
                                 onChange={handleChange}
                                 />                                
                             </div>
