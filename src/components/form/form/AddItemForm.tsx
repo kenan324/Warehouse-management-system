@@ -61,7 +61,7 @@ const options: Option[]= [
         ]
     },
         {
-        name: "warehouse",
+        name: "Warehouse",
         subOptions: [
             { value: "WH0", label: "Warehouse 1" },
             { value: "WH1", label: "Warehouse 2" },
@@ -329,7 +329,7 @@ export default function AddItemForm() {
                                 <Select
                                     id="IMM"
                                     name="IMM"                                 
-                                    options={getSelectedOption(options, "inventoryManagementMethod")}
+                                    options={getSelectedOption(options, "InventoryManagementMethod")}
                                     placeholder="Select an option"
                                     onChange={handleChange}
                                 ></Select>
@@ -345,16 +345,16 @@ export default function AddItemForm() {
                                     <Select
                                         id="warehouse"
                                         name="warehouse"                                 
-                                        options={getSelectedOption(options, "warehouse")}
+                                        options={getSelectedOption(options, "Warehouse")}
                                         placeholder="Select an option"
                                         onChange={handleChange}
                                     ></Select>
                                 </div>
                                 <div className="flex flex-col gap-2">
-                                    <InputLabel htmlFor="weight" >
+                                    <InputLabel htmlFor="location" >
                                         Location
                                     </InputLabel>
-                                    <Input id="weight" name="weight" placeholder="00-A-00-00" max="20"
+                                    <Input id="location" name="location" placeholder="00-A-00-00" max="20"
                                     onChange={handleChange}
                                     />
                                 </div>
