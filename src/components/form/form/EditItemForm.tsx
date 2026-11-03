@@ -321,7 +321,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="sellingPrice" >
                                 Selling Price
                             </InputLabel>
-                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00"
+                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00" defaultValue={item.pricingInfo?.sellingPrice}
                             onChange={handleChange}
                             />
                         </div>
@@ -330,7 +330,7 @@ export default function EditFrom(
                             <InputLabel htmlFor="costPrice" >
                                 Cost Price
                             </InputLabel>
-                            <NumberField id="costPrice" name="costPrice" placeholder="0.00"
+                            <NumberField id="costPrice" name="costPrice" placeholder="0.00" defaultValue={item.pricingInfo?.costPrice}
                             onChange={handleChange}
                             />
                         </div>
