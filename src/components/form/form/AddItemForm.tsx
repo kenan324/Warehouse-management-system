@@ -51,6 +51,22 @@ const options: Option[]= [
 
         ]
     },
+    {
+        name: "InventoryManagementMethod",
+        subOptions: [
+            { value: "FIFO", label: "FIFO (First In, First Out)" },
+            { value: "LIFO", label: "LIFO (Last In, First Out)" },
+            { value: "FEFO", label: "FEFO (First Expired, First Out)" },
+            { value: "LEFO", label: "LEFO (Last Expired, First Out)" },
+        ]
+    },
+        {
+        name: "warehouse",
+        subOptions: [
+            { value: "WH0", label: "Warehouse 1" },
+            { value: "WH1", label: "Warehouse 2" },
+        ]
+    },
 ];
 
 export default function AddItemForm() {
@@ -283,7 +299,68 @@ export default function AddItemForm() {
                             onChange={handleChange}
                             />
                         </div>
-                  </div>
+                </div>
+                </ComponentsCard>
+                <ComponentsCard title="Inventory Information">
+                    <div className="grid grid-cols-2 gap-6">
+                        <div className="flex flex-col gap-6">
+                            <div className="flex flex-col gap-2 ">
+                                <InputLabel htmlFor="inventoryLevel" >
+                                    Inventory Level
+                                </InputLabel>
+                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0.00"
+                                onChange={handleChange}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2 ">
+                                <InputLabel htmlFor="reorderPoint" >
+                                Reorder Point
+                                </InputLabel>
+                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0.00"
+                                onChange={handleChange}
+                                />                                
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-2">
+                                <InputLabel htmlFor="IMM">
+                                    Inventory Management method
+                                </InputLabel>
+                                <Select
+                                    id="IMM"
+                                    name="IMM"                                 
+                                    options={getSelectedOption(options, "inventoryManagementMethod")}
+                                    placeholder="Select an option"
+                                    onChange={handleChange}
+                                ></Select>
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Inventory Location</h2>
+                            <div className="flex flex-col gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <InputLabel htmlFor="warehouse">
+                                        Warehouse
+                                    </InputLabel>
+                                    <Select
+                                        id="warehouse"
+                                        name="warehouse"                                 
+                                        options={getSelectedOption(options, "warehouse")}
+                                        placeholder="Select an option"
+                                        onChange={handleChange}
+                                    ></Select>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <InputLabel htmlFor="weight" >
+                                        Location
+                                    </InputLabel>
+                                    <Input id="weight" name="weight" placeholder="00-A-00-00" max="20"
+                                    onChange={handleChange}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </ComponentsCard>
                 <ComponentsCard title="Description">
                     <Textarea 
