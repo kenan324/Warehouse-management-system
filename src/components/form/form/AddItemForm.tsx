@@ -15,11 +15,10 @@ import { getSelectedOption } from "@/utils/options/options";
 import Textarea from "../textarea/Textarea"; 
 import Dropzone from "@/components/ui/Dropzone/Dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
-import { ImageFile } from "@/type/image-types";
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { useFormStatus } from "react-dom";
 import { redirect } from "next/navigation";
-
+import NumberField from "../numberfield/NumberField";
 
 const options: Option[]= [
     {
@@ -147,7 +146,7 @@ export default function AddItemForm() {
                 <ComponentsCard title="Information">
                     <div className="grid grid-cols-2 gap-6">
                         <div className="flex flex-col gap-6">
-                            <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-2">                                
                                 <InputLabel htmlFor="name" value={form.name}>
                                    Name
                                 </InputLabel>
@@ -263,6 +262,28 @@ export default function AddItemForm() {
                             />
                         </div>
                     </div>
+                </ComponentsCard>
+                <ComponentsCard title="Sales Information">
+                  <div className="grid grid-cols-2 gap-6">
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Sales Information</h2>
+                            <InputLabel htmlFor="sellingPrice" >
+                                Selling Price
+                            </InputLabel>
+                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00"
+                            onChange={handleChange}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Purchase Information</h2>
+                            <InputLabel htmlFor="costPrice" >
+                                Cost Price
+                            </InputLabel>
+                            <NumberField id="costPrice" name="costPrice" placeholder="0.00"
+                            onChange={handleChange}
+                            />
+                        </div>
+                  </div>
                 </ComponentsCard>
                 <ComponentsCard title="Description">
                     <Textarea 

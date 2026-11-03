@@ -19,6 +19,7 @@ import { useImage } from "@/hook/Form-Hook/useImage";
 import { ImageFile } from "@/type/image-types";
 import { useFormStatus } from "react-dom";
 import { redirect } from "next/navigation";
+import  NumberField from "../numberfield/NumberField"
 
 const options: Option[]= [
     {
@@ -312,6 +313,28 @@ export default function EditFrom(
                             />
                         </div>
                     </div>
+                </ComponentsCard>
+                <ComponentsCard title="Sales Information">
+                  <div className="grid grid-cols-2 gap-6">
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Sales Information</h2>
+                            <InputLabel htmlFor="sellingPrice" >
+                                Selling Price
+                            </InputLabel>
+                            <NumberField id="sellingPrice" name="sellingPrice" placeholder="0.00"
+                            onChange={handleChange}
+                            />
+                        </div>
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Purchase Information</h2>
+                            <InputLabel htmlFor="costPrice" >
+                                Cost Price
+                            </InputLabel>
+                            <NumberField id="costPrice" name="costPrice" placeholder="0.00"
+                            onChange={handleChange}
+                            />
+                        </div>
+                  </div>
                 </ComponentsCard>
                 <ComponentsCard title="Description">
                     <Textarea 
