@@ -81,6 +81,14 @@ function getFormData (formData: FormData) {
             pricingInfo: {
                 sellingPrice:Number( formData.get('sellingPrice')) || undefined,
                 costPrice: Number(formData.get('costPrice')) || undefined,
+            },
+
+            inventoryInfo: {
+                inventoryLevel: Number( formData.get('inventoryLevel')) || undefined,
+                reorderPoint: Number( formData.get('reorderPoint')) || undefined,
+                managementMethod: trim(formData.get('IMM') as string),
+                warehouse: trim(formData.get('warehouse') as string),
+                location: trim(formData.get('location') as string),
             }
     });
 }

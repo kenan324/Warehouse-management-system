@@ -31,6 +31,14 @@ export const itemSchema = z.object({
         sellingPrice: z.number().optional(),
         costPrice: z.number().optional(),
     }).optional(),
+
+    inventoryInfo: z.object({
+        inventoryLevel: z.number().optional(),
+        reorderPoint: z.number().optional(),
+        managementMethod: z.string().max(30).optional(),
+        warehouse: z.string().max(30).optional(),
+        location: z.string().max(50).optional(),
+    }).optional(),
 });
 
 export const createItemSchema = itemSchema.omit({ id:true});

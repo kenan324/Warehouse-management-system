@@ -18,10 +18,17 @@ export interface Item {
     physicalInfo?: {
         dimension?: string | undefined,
         weight?: string | undefined,
-    }
+    },
     pricingInfo?: {
         sellingPrice?: number;
         costPrice?: number;
+    },
+    inventoryInfo?: {
+        inventoryLevel?: number;
+        reorderPoint?: number;
+        managementMethod?: string | undefined;
+        warehouse?: string | undefined;
+        location?: string | undefined;
     }
 }
 
