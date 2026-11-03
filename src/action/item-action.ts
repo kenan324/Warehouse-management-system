@@ -33,7 +33,8 @@ function filterUndefinedValues<T extends Record<string, any>>(
         .map(
             ([key, value]) => 
             {
-                if (value && typeof value === "object")
+                // will keep null in object 
+                if (value !==null && typeof value === "object")
                     // returns value inside the object 
                     value = filterUndefinedValues(value);
 
@@ -44,7 +45,11 @@ function filterUndefinedValues<T extends Record<string, any>>(
                 value !== undefined && 
                 // this filters inside the object
                 // checks if the value is empty  
-                !(typeof value && Object.keys(value).length === 0)
+                !(
+                    value !== null &&
+                    typeof value === "object" && 
+                    Object.keys(value).length === 0
+                )
         )
     ) as Partial<T>
 }
@@ -72,6 +77,11 @@ function getFormData (formData: FormData) {
                 dimension: trim(formData.get('dimension') as string),
                 weight: trim(formData.get('weight') as string),
             },
+
+            pricingInfo: {
+                sellingPrice:Number( formData.get('sellingPrice')) || undefined,
+                costPrice: Number(formData.get('costPrice')) || undefined,
+            }
     });
 }
 
@@ -86,6 +96,7 @@ export async function submitActionFrom(
     const images = parse<UploadImageFileInputType>(formData.getAll("images"));
 
     const parsed = createItemSchema.safeParse(data);
+
     if(!parsed.success){
         return {
             success: false,
