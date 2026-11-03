@@ -4,6 +4,7 @@ import { twMerge } from "tailwind-merge";
 interface numberFieldProps {
     id?: string;
     name?: string;
+    step?: string;
     placeholder?: string;
     defaultValue?: number;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -17,6 +18,7 @@ const NumberField: React.FC<numberFieldProps> = ({
     name,
     placeholder,
     defaultValue,
+    step,
     onChange,
     className,
     disabled,
@@ -26,10 +28,11 @@ const NumberField: React.FC<numberFieldProps> = ({
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const input = e.target;
         const val = input.value;
+        const decimalStep = step?.toString().split(".")[1].length ?? 0
 
         const index = val.indexOf(".");
-        if ( index !== -1 && val.length - index -1 > 2) {
-            input.value = val.slice(0, index + 3);
+        if ( index !== -1 && val.length - index -1 > decimalStep) {
+            input.value = val.slice(0, index + decimalStep + 1);
         }
 
         onChange?.(e);
@@ -38,7 +41,7 @@ const NumberField: React.FC<numberFieldProps> = ({
     return (
             <input 
             type="number"
-            step="0.01"
+            step={step}
             id={id}
             name={name}
             placeholder={placeholder}
