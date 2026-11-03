@@ -52,6 +52,22 @@ const options: Option[]= [
 
         ]
     },
+    {
+        name: "InventoryManagementMethod",
+        subOptions: [
+            { value: "FIFO", label: "FIFO (First In, First Out)" },
+            { value: "LIFO", label: "LIFO (Last In, First Out)" },
+            { value: "FEFO", label: "FEFO (First Expired, First Out)" },
+            { value: "LEFO", label: "LEFO (Last Expired, First Out)" },
+        ]
+    },
+    {
+        name: "Warehouse",
+        subOptions: [
+            { value: "WH0", label: "Warehouse 1" },
+            { value: "WH1", label: "Warehouse 2" },
+        ]
+    },
 ];
 
 interface EditFromProp { 
@@ -335,6 +351,69 @@ export default function EditFrom(
                             />
                         </div>
                   </div>
+                </ComponentsCard>
+                <ComponentsCard title="Inventory Information">
+                    <div className="grid grid-cols-2 gap-6">
+                        <div className="flex flex-col gap-6">
+                            <div className="flex flex-col gap-2 ">
+                                <InputLabel htmlFor="inventoryLevel" >
+                                    Inventory Level
+                                </InputLabel>
+                                <NumberField id="inventoryLevel" name="inventoryLevel" placeholder="0.00" defaultValue={item.inventoryInfo?.inventoryLevel}
+                                onChange={handleChange}
+                                />
+                            </div>
+                            <div className="flex flex-col gap-2 ">
+                                <InputLabel htmlFor="reorderPoint" >
+                                Reorder Point
+                                </InputLabel>
+                                <NumberField id="reorderPoint" name="reorderPoint" placeholder="0.00" defaultValue={item.inventoryInfo?.reorderPoint}
+                                onChange={handleChange}
+                                />                                
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-2">
+                                <InputLabel htmlFor="IMM">
+                                    Inventory Management method
+                                </InputLabel>
+                                <Select
+                                    id="IMM"
+                                    name="IMM"                                 
+                                    options={getSelectedOption(options, "InventoryManagementMethod")}
+                                    placeholder="Select an option"
+                                    defaultValue={item.inventoryInfo?.managementMethod}
+                                    onChange={handleChange}
+                                ></Select>
+                            </div>
+                        </div>
+                        <div className="flex flex-col gap-6">
+                            <h2 className="text-2xl font-extrabold">Inventory Location</h2>
+                            <div className="flex flex-col gap-6">
+                                <div className="flex flex-col gap-2">
+                                    <InputLabel htmlFor="warehouse">
+                                        Warehouse
+                                    </InputLabel>
+                                    <Select
+                                        id="warehouse"
+                                        name="warehouse"                                 
+                                        options={getSelectedOption(options, "Warehouse")}
+                                        defaultValue={item.inventoryInfo?.warehouse}
+                                        placeholder="Select an option"
+                                        onChange={handleChange}
+                                    ></Select>
+                                </div>
+                                <div className="flex flex-col gap-2">
+                                    <InputLabel htmlFor="location" >
+                                        Location
+                                    </InputLabel>
+                                    <Input id="location" name="location" placeholder="00-A-00-00" max="20" defaultValue={item.inventoryInfo?.location}
+                                    onChange={handleChange}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </ComponentsCard>
                 <ComponentsCard title="Description">
                     <Textarea 
