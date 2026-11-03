@@ -26,6 +26,11 @@ export const itemSchema = z.object({
         dimension: z.string().max(20).optional(),
         weight: z.string().max(20).optional(),
     }).optional(),
+
+    pricingInfo: z.object({
+        sellingPrice: z.number().optional(),
+        costPrice: z.number().optional(),
+    }).optional(),
 });
 
 export const createItemSchema = itemSchema.omit({ id:true});

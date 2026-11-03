@@ -19,6 +19,10 @@ export interface Item {
         dimension?: string | undefined,
         weight?: string | undefined,
     }
+    pricingInfo?: {
+        sellingPrice?: number;
+        costPrice?: number;
+    }
 }
 
 export type CreateItemInput = Omit<Item, 'id'>;
