@@ -61,6 +61,7 @@ function getFormData (formData: FormData) {
             sku: formData.get('sku') as string,
             unit: formData.get('unit') as string,
             itemMasterStatus: formData.get('itemMasterStatus') as string,
+            createdAt: undefined,
             code: {
                 upc: trim(formData.get('upc') as string),
                 ean: trim(formData.get('ean') as string),
