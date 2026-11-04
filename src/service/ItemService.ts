@@ -1,7 +1,6 @@
 import { CreateItemInput, Item } from "@/type/item-types";
 import { db } from "@/config/firebase"
-import { useCollection } from "react-firebase-hooks/firestore"
-import { addDoc, count, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter } from "firebase/firestore";
+import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter, QueryDocumentSnapshot, serverTimestamp, Timestamp } from "firebase/firestore";
 import { CreateItemSchemaType, UpdateItemSchemaType } from "@/schemas/item-schema";
 import { dummiesitems } from "@/type/dummy-items";
 
@@ -38,6 +37,7 @@ export const itemService = {
     },
 
     async create(data: CreateItemSchemaType): Promise<void> {
+        data.createdAt = Timestamp.now().toDate()
         try {
             await addDoc(collection(db, COLLECTION), data);
         } catch (error) {
@@ -46,6 +46,7 @@ export const itemService = {
     },
 
     async update(data: UpdateItemSchemaType, id: string): Promise<void> {
+        data.createdAt = Timestamp.now().toDate()
         try {
             await updateDoc(doc(db,COLLECTION, id), data);
         } catch (error) {
@@ -73,19 +74,20 @@ export const itemService = {
         
         const docSnap = await getDocs(q);
         
-       const items : Item[] = docSnap.docs.map((doc) => ({
+        const items : Item[] = docSnap.docs.map((doc) => ({
             ...doc.data(),
             id: doc.id,
         })) as Item[];
-        
-        
-       return { items, totalItems, totalPages }
+
+
+        return { items, totalItems, totalPages }
     },
 
     async createDummyData(): Promise<void> {
         const dummy =  dummiesitems;
         try {
             for (const item of dummy) {
+                item.createdAt = Timestamp.now().toDate()
                 await addDoc(collection(db, COLLECTION,),item);
             };
         } catch (error) {
