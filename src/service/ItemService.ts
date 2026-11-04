@@ -1,6 +1,6 @@
-import { CreateItemInput, Item } from "@/type/item-types";
+import { Item } from "@/type/item-types";
 import { db } from "@/config/firebase"
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter, QueryDocumentSnapshot, serverTimestamp, Timestamp } from "firebase/firestore";
+import { addDoc, count, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter, QueryDocumentSnapshot, serverTimestamp, Timestamp } from "firebase/firestore";
 import { CreateItemSchemaType, UpdateItemSchemaType } from "@/schemas/item-schema";
 import { dummiesitems } from "@/type/dummy-items";
 
@@ -62,25 +62,29 @@ export const itemService = {
         }
     },
 
-    async getItemsPage(limitCount: number, lastPage: number): Promise<ItemsPage>{
+    async getItemsPage(limitCount: number, page: number): Promise<ItemsPage>{
 
        const totalSnap = await getCountFromServer(collection(db,COLLECTION))
        const totalItems = totalSnap.data().count
        const totalPages = Math.ceil(totalItems / limitCount)
 
+        const currentPage = Math.min(Math.max(1, page), totalPages)
+
         const q = query(collection(db,COLLECTION),
-            limit(limitCount),
+            limit(currentPage * limitCount),
+            orderBy("createdAt", "desc"),
         )
         
         const docSnap = await getDocs(q);
         
-        const items : Item[] = docSnap.docs.map((doc) => ({
+        const items : Item[] = docSnap.docs
+        .slice((currentPage - 1) * limitCount)
+        .map((doc) => ({
             ...doc.data(),
             id: doc.id,
+            createdAt: doc.data().createdAt?.toDate(),
         })) as Item[];
-
-
-        return { items, totalItems, totalPages }
+       return { items, totalItems, totalPages }
     },
 
     async createDummyData(): Promise<void> {
