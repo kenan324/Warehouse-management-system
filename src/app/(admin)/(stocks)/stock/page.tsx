@@ -3,7 +3,7 @@
 import PageBreadcrumbNav from "@/components/components-cards/PageBreadcrumbNav";
 import { itemService } from "@/service/ItemService";
 import CreateItems from "@/components/other/create-Items/CreateItems";
-import StockItems from "@/components/other/stock-Items/StockItems";
+import ItemTable from "@/components/table/ItemTable/ItemTable";
 
 export default async function Stock() {
    
@@ -18,7 +18,7 @@ export default async function Stock() {
             <PageBreadcrumbNav pageTitle="Inventory" path="inventory/stock-items" />
             {itemsExist() ? ( 
                 <>
-                <StockItems items={items}/>
+                <ItemTable tableItem={items}/>
                 </>
             ): (
                 <CreateItems/>
