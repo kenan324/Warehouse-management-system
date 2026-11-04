@@ -7,6 +7,7 @@ export const itemSchema = z.object({
     sku: z.string().min(1).max(50),
     unit: z.string().min(1).max(50),
     itemMasterStatus: z.string().min(1).max(50),
+    createdAt: z.date().optional(),
     
     code: z.object({
         // have to use sting because z does not recognize 

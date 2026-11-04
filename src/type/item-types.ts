@@ -1,9 +1,13 @@
+import { Timestamp } from "firebase/firestore";
+
+
 export interface Item {
     id: string;
     name: string;
     sku: string;
     unit: string;
     itemMasterStatus: string;
+    createdAt: Date;
 
     code?: {
         upc?: string | undefined,
