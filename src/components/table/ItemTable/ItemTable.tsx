@@ -78,7 +78,7 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
        setItems(tableItem)
     }, [tableItem])
     return(
-        <div className="flex-1 flex flex-col space-y-2 min-h-full">
+        <div className="flex flex-col gap-y-3 mb-0">
             <ItemControl/>
             <div className="overflow-hidden rounded-x1 border border-gray-200">
                 <Table className="max-w-full overflow-x-auto">
