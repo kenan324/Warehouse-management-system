@@ -1,13 +1,18 @@
 import { CreateItemInput, Item } from "@/type/item-types";
 import { db } from "@/config/firebase"
 import { useCollection } from "react-firebase-hooks/firestore"
-import { addDoc, collection, deleteDoc, doc, getDoc, getDocs, updateDoc } from "firebase/firestore";
+import { addDoc, count, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter } from "firebase/firestore";
 import { CreateItemSchemaType, UpdateItemSchemaType } from "@/schemas/item-schema";
 import { dummiesitems } from "@/type/dummy-items";
 
+
 const COLLECTION = "items";
 
-
+type ItemsPage = {
+    items: Item[],
+    totalItems: number,
+    totalPages: number,
+}
 
 export const itemService = {
     
@@ -54,6 +59,27 @@ export const itemService = {
         } catch (error) {
             throw error;
         }
+    },
+
+    async getItemsPage(limitCount: number, lastPage: number): Promise<ItemsPage>{
+
+       const totalSnap = await getCountFromServer(collection(db,COLLECTION))
+       const totalItems = totalSnap.data().count
+       const totalPages = Math.ceil(totalItems / limitCount)
+
+        const q = query(collection(db,COLLECTION),
+            limit(limitCount),
+        )
+        
+        const docSnap = await getDocs(q);
+        
+       const items : Item[] = docSnap.docs.map((doc) => ({
+            ...doc.data(),
+            id: doc.id,
+        })) as Item[];
+        
+        
+       return { items, totalItems, totalPages }
     },
 
     async createDummyData(): Promise<void> {
