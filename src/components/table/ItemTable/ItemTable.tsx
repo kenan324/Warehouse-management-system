@@ -1,7 +1,7 @@
 import Image from "next/image";
-import {Table, TableBody, TableCell, TableHeader, TableRow } from "../ui/Table/Table";
+import {Table, TableBody, TableCell, TableHeader, TableRow } from "../../ui/Table/Table";
 import { Item } from "@/type/item-types";
-import Button from "../ui/Button/Button";
+import Button from "../../ui/Button/Button";
 import { BinIcon, PlusIcon } from "@/icons";
 import { useEffect, useState } from "react";
 import { deleteItem } from "@/action/item-action";
