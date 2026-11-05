@@ -19,6 +19,10 @@ const columns = [
         label: "SKU"
     },
     {
+        key: "inventoryLevel",
+        label: "Inventory Level"
+    },
+    {
         key: "unit",
         label: "Unit"
     },
@@ -35,24 +39,10 @@ const columns = [
         key: "enm",
         label: "ENM"
     },
-    /*
     {
-        key: "dimension",
-        label: "Dimension"
-    },
-    {
-        key: "Vendor",
-        label: "Vendor"
-    },
-        {
-        key: "Brand",
-        label: "Brand"
-    },
-        {
-        key: "Weight",
-        label: "Weight"
-    },
-    //*/
+        key: "sellingPrice",
+        label: "Selling Price"
+    }
 ]
 
 export default function ItemTable({tableItem}: {tableItem : Item[]}) {
@@ -114,6 +104,9 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
                                     {item.sku}
                                 </TableCell>
+                                 <TableCell className="h-10 border-b border-gray-100 px-3 py-2.5">
+                                    {item.inventoryInfo?.inventoryLevel}
+                                </TableCell>
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
                                     {item.unit}
                                 </TableCell>
@@ -126,20 +119,10 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
                                     {item.code?.ean}
                                 </TableCell>
-                                {/*
                                 <TableCell className="h-10 border-b border-gray-100 px-3 py-2.5">
-                                    {item.dimension}
+                                    {item.pricingInfo?.sellingPrice}
                                 </TableCell>
-                                <TableCell className="h-10 border-b border-gray-100 px-3 py-2.5">
-                                    {item.vendor}
-                                </TableCell>
-                                <TableCell className="h-10 border-b border-gray-100 px-3 py-2.5">
-                                    {item.brand}
-                                </TableCell>
-                                <TableCell className="h-10 border-b border-gray-100 px-3 py-2.5">
-                                    {item.weight}
-                                </TableCell>
-                                */}
+
                                 <TableCell className="h-10 w-30 items-center border-b border-gray-100 px-3 py-2.5">
                                     <div className=" hidden items-center justify-center gap-2 group-hover:flex">
                                     <Button 
