@@ -22,12 +22,12 @@ interface TableRowProps {
 }
 
 interface TableCellProps {
+    id?: string,
     children: ReactNode,
     isHeader?: boolean,
     className?: string,
-    onClick?: () => void; 
+    onClick?: (e: React.MouseEvent<HTMLTableCellElement>, order?: string) => void
 }
-
 
 const Table: React.FC<TableProps> = ({children, className}) => {
     return <table className={`min-w-full ${className}` }>{children}</table>
@@ -45,22 +45,18 @@ const TableRow: React.FC<TableRowProps> = ({children , className}) => {
     return <tr className={className}>{children}</tr>
 }
 
-const TableCell: React.FC<TableCellProps> = ({children , isHeader=false,className, onClick}) => {
+const TableCell: React.FC<TableCellProps> = ({children , isHeader=false,className, onClick, id}) => {
     const CellTag = isHeader ? "th" : "td"
 
     const [sortDirection, setSortDirection] = useState(true)
 
-    const handleClick = () => {
+    const handleClick = (e: React.MouseEvent<HTMLTableCellElement>) => {
         setSortDirection((prev) => !prev);
-        onClick?.();
+        const order = sortDirection ? "asc" : "desc"
+        onClick?.(e , order);
     }
 
-    return <CellTag  className={`${className} text-center
-    ${
-        isHeader ? "items-center" : ""
-    }
-    
-    `} onClick={handleClick}>
+    return <CellTag id={id} onClick={handleClick} className={`${className} text-center`} >
         <div className="flex items-center gap-1">
             {children}
             

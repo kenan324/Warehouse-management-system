@@ -64,6 +64,13 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
         router.push(`/edit/${id}`)
     };
 
+    const handleChange = (e: React.MouseEvent<HTMLTableCellElement>, order?: string) => {
+        if (!order && !e) return;
+
+        const sort = e.currentTarget.id;
+        router.push(`/stock?sort=${sort}&order=${order}`)
+    }
+
     useEffect(()=> {
        setItems(tableItem)
     }, [tableItem])
@@ -75,7 +82,7 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
                     <TableHeader className="border-b border-gray-10">
                         <TableRow>
                             {columns.map((columns) => (
-                                <TableCell isHeader key={columns.key}
+                                <TableCell isHeader key={columns.key} onClick={handleChange} id={columns.key}
                                 className="first:text-left border-b-2 border-gray-200 bg-gray-50 px-3 py-2.5 font-semibold text-gray"
                                 >
                                     {columns.label}
