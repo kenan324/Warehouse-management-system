@@ -3,6 +3,7 @@ import { db } from "@/config/firebase"
 import { addDoc, count, collection, deleteDoc, doc, getDoc, getDocs, limit, query, updateDoc, getCountFromServer, orderBy, startAfter, QueryDocumentSnapshot, serverTimestamp, Timestamp } from "firebase/firestore";
 import { CreateItemSchemaType, UpdateItemSchemaType } from "@/schemas/item-schema";
 import { dummiesitems } from "@/type/dummy-items";
+import { SearchQuery } from "@/type/searchParams";
 
 
 const COLLECTION = "items";
@@ -62,17 +63,19 @@ export const itemService = {
         }
     },
 
-    async getItemsPage(limitCount: number, page: number): Promise<ItemsPage>{
+    async getItemsPage(limitCount: number, searchQuery: SearchQuery): Promise<ItemsPage>{
 
-       const totalSnap = await getCountFromServer(collection(db,COLLECTION))
-       const totalItems = totalSnap.data().count
-       const totalPages = Math.ceil(totalItems / limitCount)
+        const totalSnap = await getCountFromServer(collection(db,COLLECTION));
+        const totalItems = totalSnap.data().count;
+        const totalPages = Math.ceil(totalItems / limitCount);
+        const page = searchQuery.page;
 
         const currentPage = Math.min(Math.max(1, page), totalPages)
 
+        console.log(searchQuery)
         const q = query(collection(db,COLLECTION),
             limit(currentPage * limitCount),
-            orderBy("createdAt", "desc"),
+            orderBy(searchQuery.sort, searchQuery.order),
         )
         
         const docSnap = await getDocs(q);
@@ -84,7 +87,7 @@ export const itemService = {
             id: doc.id,
             createdAt: doc.data().createdAt?.toDate(),
         })) as Item[];
-       return { items, totalItems, totalPages }
+        return { items, totalItems, totalPages }
     },
 
     async createDummyData(): Promise<void> {
