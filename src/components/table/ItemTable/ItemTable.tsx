@@ -8,6 +8,8 @@ import { useEffect, useState } from "react";
 import { deleteItem } from "@/action/item-action";
 import { useRouter } from "next/navigation";
 import ItemControl from "../ItemControl/ItemControl";
+import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
+import { Order } from "@/type/searchParams";
 
 const columns = [
     {
@@ -64,11 +66,15 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
         router.push(`/edit/${id}`)
     };
 
-    const handleChange = (e: React.MouseEvent<HTMLTableCellElement>, order?: string) => {
-        if (!order && !e) return;
+    const handleChange = (e: React.MouseEvent<HTMLTableCellElement>, order?: Order) => {
+        if (!order) return;
 
         const sort = e.currentTarget.id;
-        router.push(`/stock?sort=${sort}&order=${order}`)
+
+        const { page } = getSearchRef();
+
+        const stringRef = buildSearchString("/stock", { page: page, sort: sort, order: order})
+        router.push(stringRef)
     }
 
     useEffect(()=> {

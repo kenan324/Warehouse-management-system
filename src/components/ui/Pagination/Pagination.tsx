@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Button from "../Button/Button";
 import { useRouter } from "next/navigation";
+import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
 
 
 interface PaginationProp {
@@ -45,8 +46,13 @@ const Pagination: React.FC<PaginationProp> = (
 
     const router = useRouter();
     const handleChange = (i: number) => {
-        setPage(i);
-        router.push(`/stock?page=${i}`);
+        
+        const { sort , order } = getSearchRef();
+
+        const page = String(i);
+
+        const stringRef = buildSearchString("/stock", { page: page, sort: sort, order: order})
+        router.push(stringRef)
     } 
 
     return (
