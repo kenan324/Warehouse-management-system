@@ -1,3 +1,4 @@
+import { Order } from "@/type/searchParams";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { ReactNode, useState } from "react"
 
@@ -26,7 +27,7 @@ interface TableCellProps {
     children: ReactNode,
     isHeader?: boolean,
     className?: string,
-    onClick?: (e: React.MouseEvent<HTMLTableCellElement>, order?: string) => void
+    onClick?: (e: React.MouseEvent<HTMLTableCellElement>, order?: Order) => void
 }
 
 const Table: React.FC<TableProps> = ({children, className}) => {
