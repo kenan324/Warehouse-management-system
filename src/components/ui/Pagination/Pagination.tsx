@@ -1,13 +1,16 @@
 "use client"
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Button from "../Button/Button";
 import { useRouter } from "next/navigation";
 import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
+import { number } from "zod";
 
 
 interface PaginationProp {
+    page: number,
     totalPages: number,
+    visiblePage: number,
     totalItems: number,
     size: number
 }
@@ -15,29 +18,35 @@ interface PaginationProp {
 const Pagination: React.FC<PaginationProp> = (
     {
         totalPages,
+        visiblePage,
         totalItems,
         size,
+        page,
     }
 ) => {
-    const [page, setPage] = useState(1);
+    const [Page, setPage] = useState(page);
+
+    useEffect( () => {
+        setPage(page)
+    }, [page])
 
     // calculate item rage
     
     const startItem = totalItems === 0 
         ? 0
-        : (page - 1) * size + 1;
+        : (Page - 1) * size + 1;
 
-    const endItem = Math.min( page * size, totalItems)
+    const endItem = Math.min( Page * size, totalItems)
 
-    const itemCenter = Math.floor(size / 2);
+    const itemCenter = Math.floor(visiblePage / 2);
     // calculate dynamic range
 
     const dynamicStart = Math.max(
         0,
-        Math.min(page - itemCenter, totalPages - size)
+        Math.min(Page - 1 - itemCenter, totalPages - visiblePage)
     )
 
-    const dynamicEnd = Math.min(dynamicStart + size, totalItems)
+    const dynamicEnd = Math.min(dynamicStart + visiblePage, totalPages)
 
     const pageArray = Array.from(
         {length : dynamicEnd - dynamicStart},
@@ -49,9 +58,9 @@ const Pagination: React.FC<PaginationProp> = (
         
         const { sort , order } = getSearchRef();
 
-        const page = String(i);
+        setPage(i);
 
-        const stringRef = buildSearchString("/stock", { page: page, sort: sort, order: order})
+        const stringRef = buildSearchString("/stock", { page: String(page), sort: sort, order: order})
         router.push(stringRef)
     } 
 
@@ -66,7 +75,7 @@ const Pagination: React.FC<PaginationProp> = (
                     size="sm"
                     className={` shadow-none transition-none
                         ${
-                            page === i
+                            Page === i
                                 ? "bg-[#0A66C2]  text-white"
                                 : ""
                         }`}

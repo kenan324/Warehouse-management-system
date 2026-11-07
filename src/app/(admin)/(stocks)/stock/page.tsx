@@ -21,7 +21,7 @@ export default async function Stock({
         {
             page: Number(param.page) || 1,
             order: param.order,
-            sort: param.sort,
+            sort: param.sort, 
         }
     )
 
@@ -31,6 +31,7 @@ export default async function Stock({
 
     const{ items, totalItems, totalPages}= await itemService.getItemsPage(PAGE_SIZE, query);
 
+    const page = Number(query.page);
 
     const itemsExist = () => {
         return items.length > 0 ;
@@ -42,7 +43,7 @@ export default async function Stock({
             {itemsExist() ? ( 
                 <>
                 <ItemTable tableItem={items}/>
-                <Pagination totalItems={totalItems} totalPages={totalPages} size={PAGE_SIZE}/> 
+                <Pagination page={page} totalItems={totalItems} totalPages={totalPages} size={PAGE_SIZE} visiblePage={5}/> 
                 </>
             ): (
                 <CreateItems/>
