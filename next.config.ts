@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import test from "node:test";
 
 const hostname = process.env.S3_HOSTNAME
 
@@ -15,6 +16,13 @@ const nextConfig: NextConfig = {
         hostname: "images.unsplash.com"
       },
     ],
+  },
+  webpack(config) {
+    config.module.rules.push({
+      test: /\.svg$/,
+      use:["@svgr/webpack"],
+    })
+    return config;
   },
   turbopack: {
     rules: {
