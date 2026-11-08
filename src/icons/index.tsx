@@ -12,6 +12,8 @@ import BinIcon from "./icons8-delete.svg"
 import PlusIcon from "./icons8-plus.svg"
 import Tshirt from "./t-shirt-svgrepo-com.svg"
 import MultipleTshirt from "./tshirt.png"
+import  X  from "./x.svg"
+import Search from "./search.svg"
 export {
     EmployeeIcon,
     GridIcon,
@@ -27,4 +29,6 @@ export {
     BinIcon,
     Tshirt,
     MultipleTshirt,
+    X,
+    Search,
 }
