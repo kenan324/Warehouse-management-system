@@ -11,7 +11,10 @@ export default function ItemControl() {
 
     return (
         <div className="flex items-center justify-between mt-4 p-6 bg-white rounded-lg shadow-md">
-            <Searchbar />
+            <div className="w-65">
+                <Searchbar />
+            </div>
+            
             <Button size="sm" variant="primary" 
             className={`flex items-center
             bg-[#0A66C2]  text-white hover:bg-[#16437E] focus:bg-[#16437E] active:bg-[#09223b] active:text-white/70 

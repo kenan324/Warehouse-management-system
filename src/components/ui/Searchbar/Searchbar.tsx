@@ -1,49 +1,45 @@
+"use client"
+
+import { Search, X } from "@/icons"
+import { useState } from "react"
 
 export default function Searchbar() {
-    return (
-        <div className="flex items-center ">
-            <div className=" relative ">
-                <input
-                    className="appearance-none border-2 pl-10 border-gray-300 hover:border-gray-400 transition-colors rounded-md w-full py-2 px-3 text-gray-800 leading-tight focus:outline-none focus:ring-purple-600 focus:border-purple-600 focus:shadow-outline"
-                    id="username"
-                    type="text"
-                    placeholder="Search..."
-                />
-                <div className="absolute right-0 inset-y-0 flex items-center">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="-ml-1 mr-3 h-5 w-5 text-gray-400 hover:text-gray-500"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M6 18L18 6M6 6l12 12"
-                    />
-                    </svg>
-                </div>
+    const [ text, setText ] = useState("");
+    const [ focus, setFocus ] = useState(false);
 
-                <div className="absolute left-0 inset-y-0 flex items-center">
-                    <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6 ml-3 text-gray-400 hover:text-gray-500"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-                    />
-                    </svg>
+    const ClearText = () => {
+        setText("");
+        setFocus(false)
+    }
+    
+    return(
+        <div className="flex items-center gap-2">
+            <div className=" relative flex-1 min-w-0">
+                <input 
+                className={`
+                appearance-none flex-1 rounded-md  pr-10 tracking-wide box-border w-full border-2  py-2 border-gray-300 hover:border-gray-400 text-gray-800 focus:border-gray-900 focus:outline-none focus:shadow-outline
+                ${
+                    text.length !==0 ? " pl-3" :"pl-10"
+                }`}
+                
+                id="search"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onBlur={() => setFocus(false)}
+                type="text" 
+                placeholder="Search..."
+                />
+                <div id="delete" onClick={ClearText} className="absolute right-0 inset-y-0 flex items-center">
+                    <X className={"-ml-1 mr-3 h-5 w-5 cursor-pointer text-gray-300 hover:text-gray-400"}/>
                 </div>
+                { text.length ===0 || focus ? (
+                    <div className="absolute left-0 inset-y-0 flex items-center">
+                        <Search className={"h-5 w-6 ml-3 text-gray-400 "}/>
+                    </div>
+                ): (
+                    <></>
+                )}
             </div>
         </div>
-
-    );
-};
+    )
+}
