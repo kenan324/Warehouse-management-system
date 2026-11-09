@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import ItemControl from "../ItemControl/ItemControl";
 import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
 import { Order } from "@/type/searchParams";
+import { table } from "console";
 
 const columns = [
     {
@@ -79,8 +80,28 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
     }
 
     useEffect(() => {
-       // to do add api 
-    }, [query])
+       
+        const trimmed = query.trim();
+
+        if (!trimmed){
+            setItems(tableItem)
+            return;
+        }
+
+        const searchItems = async () => {
+            const response = await fetch("api/products/search/" ,{
+                method: 'PUT',
+                body: JSON.stringify(trimmed),
+            });
+            if(!response.ok) {
+                throw new Error ("failed to search products")
+            }
+            const items: Item[] = await response.json();
+            setItems(items)
+        }
+
+        searchItems();
+    }, [query, tableItem])
 
     useEffect(()=> {
        setItems(tableItem)
