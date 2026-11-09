@@ -7,7 +7,7 @@ import { useState } from "react";
 export function useItem() {
     
     // the user has to fill mandatory values before the form is valid
-    type ItemFrom = Omit<Item, 'id'>;
+    type ItemFrom = Omit<Item, 'id'|'createdAt'>;
 
     const [form, setForm] = useState<ItemFrom>({
         name: "",
