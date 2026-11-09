@@ -50,6 +50,7 @@ const columns = [
 export default function ItemTable({tableItem}: {tableItem : Item[]}) {
 
     const [items, setItems] = useState<Item[]>(tableItem);
+    const [ query, setQuery ] = useState("");
     const router = useRouter();
 
     const handleDelete = async (item: Item) => {
@@ -77,12 +78,16 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
         router.push(stringRef)
     }
 
+    useEffect(() => {
+       // to do add api 
+    }, [query])
+
     useEffect(()=> {
        setItems(tableItem)
     }, [tableItem])
     return(
         <div className="flex flex-col gap-y-3 mb-0">
-            <ItemControl/>
+            <ItemControl onChangeItemControl={setQuery}/>
             <div className="overflow-hidden rounded-x1 border border-gray-200">
                 <Table className="max-w-full overflow-x-auto">
                     <TableHeader className="border-b border-gray-10">

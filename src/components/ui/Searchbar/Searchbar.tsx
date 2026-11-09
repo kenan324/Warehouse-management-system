@@ -1,9 +1,16 @@
 "use client"
 
 import { Search, X } from "@/icons"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
-export default function Searchbar() {
+
+interface SearchbarProp {
+    onSearchChange: (query: string) => void;
+}
+
+export default function Searchbar({
+    onSearchChange
+}:SearchbarProp) {
     const [ text, setText ] = useState("");
     const [ focus, setFocus ] = useState(false);
 
@@ -11,6 +18,15 @@ export default function Searchbar() {
         setText("");
         setFocus(false)
     }
+
+    const handleText = (v: string) => {
+        return v.toLocaleLowerCase()
+        .normalize("NFD")
+    }
+
+    useEffect(() => {
+        onSearchChange(handleText(text))
+    }, [text, onSearchChange])
     
     return(
         <div className="flex items-center gap-2">
