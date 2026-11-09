@@ -1,5 +1,6 @@
 "use client"
 
+import { useDebounceHook } from "@/hook/Debounce-hook/useDebounce";
 import { Search, X } from "@/icons"
 import { useEffect, useState } from "react"
 
@@ -14,6 +15,8 @@ export default function Searchbar({
     const [ text, setText ] = useState("");
     const [ focus, setFocus ] = useState(false);
 
+    const debouncedText = useDebounceHook(text, 400);
+
     const ClearText = () => {
         setText("");
         setFocus(false)
@@ -25,8 +28,8 @@ export default function Searchbar({
     }
 
     useEffect(() => {
-        onSearchChange(handleText(text))
-    }, [text, onSearchChange])
+        onSearchChange(handleText(debouncedText))
+    }, [debouncedText, onSearchChange])
     
     return(
         <div className="flex items-center gap-2">
