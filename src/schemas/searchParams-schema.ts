@@ -1,12 +1,12 @@
 import z from "zod"
 
 const ACCEPTED_SORT_QUERY = [
-    "upc",
-    "enm",
-    "sellingPrice",
+    "code.upc",
+    "code.ean",
+    "pricingInfo.sellingPrice",
     "itemMasterStatus",
     "unit",
-    "inventoryLevel",
+    "inventoryInfo.inventoryLevel",
     "sku",
     "name",
     "createdAt"

@@ -22,7 +22,7 @@ const columns = [
         label: "SKU"
     },
     {
-        key: "inventoryLevel",
+        key: "inventoryInfo.inventoryLevel",
         label: "Inventory Level"
     },
     {
@@ -35,15 +35,15 @@ const columns = [
     },
         
     {
-        key: "upc",
+        key: "code.upc",
         label: "UPC"
     },
     {
-        key: "enm",
-        label: "ENM"
+        key: "code.ean",
+        label: "EAN"
     },
     {
-        key: "sellingPrice",
+        key: "pricingInfo.sellingPrice",
         label: "Selling Price"
     }
 ]
