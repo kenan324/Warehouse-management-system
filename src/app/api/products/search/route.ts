@@ -1,5 +1,5 @@
 import { itemService } from "@/service/ItemService";
-import { searchItem } from "@/service/SearchService";
+import { searchService } from "@/service/SearchService";
 import { SearchQuery } from "@/type/searchParams";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -8,7 +8,7 @@ export async function PUT(request: NextRequest){
     try {
         const body = await request.json();
 
-        const result = await searchItem(body);
+        const result = await searchService.searchItem(body);
 
         return NextResponse.json(result, {status: 200})
 

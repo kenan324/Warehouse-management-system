@@ -1,13 +1,13 @@
 "use server"
 
 import PageBreadcrumbNav from "@/components/components-cards/PageBreadcrumbNav";
-import { itemService } from "@/service/ItemService";
 import CreateItems from "@/components/other/create-Items/CreateItems";
 import ItemTable from "@/components/table/ItemTable/ItemTable";
 import Pagination from "@/components/ui/Pagination/Pagination";
 import { ParamsProp, SearchQuery, SearchQueryType } from "@/type/searchParams";
 import { searchQuerySchema } from "@/schemas/searchParams-schema";
 import { redirect } from "next/navigation";
+import { searchService } from "@/service/SearchService";
 
 export default async function Stock({
     searchParams
@@ -25,7 +25,7 @@ export default async function Stock({
 
     const query = result.data
 
-    const{ items, totalItems, totalPages}= await itemService.getItemsPage(PAGE_SIZE, query);
+    const{ items, totalItems, totalPages}= await searchService.getItemsPage(PAGE_SIZE, query)
 
     const page = Number(query.page);
 
@@ -40,7 +40,6 @@ export default async function Stock({
                 <>
                 <ItemTable tableItem={items}/>
                 <Pagination page={page} totalItems={totalItems} totalPages={totalPages} size={PAGE_SIZE} visiblePage={5}/> 
-                <p> page {query.page} sort {query.sort} order {query.order}</p>
                 </>
             ): (
                 <CreateItems/>
