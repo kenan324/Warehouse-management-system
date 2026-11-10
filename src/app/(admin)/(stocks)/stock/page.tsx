@@ -8,6 +8,7 @@ import { ParamsProp, SearchQuery, SearchQueryType } from "@/type/searchParams";
 import { searchQuerySchema } from "@/schemas/searchParams-schema";
 import { redirect } from "next/navigation";
 import { searchService } from "@/service/SearchService";
+import { PAGE_SIZE } from "@/constants/global";
 
 export default async function Stock({
     searchParams
@@ -15,7 +16,6 @@ export default async function Stock({
     searchParams: Promise<ParamsProp>
 }) {
     const param = await searchParams;
-    const PAGE_SIZE = 5;
 
     const result = searchQuerySchema.safeParse(param)
 
