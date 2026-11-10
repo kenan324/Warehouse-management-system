@@ -60,7 +60,7 @@ const Pagination: React.FC<PaginationProp> = (
 
         setPage(i);
 
-        const stringRef = buildSearchString("/stock", { page: String(page), sort: sort, order: order})
+        const stringRef = buildSearchString("/stock", { page: String(i), sort: sort, order: order})
         router.push(stringRef)
     } 
 
