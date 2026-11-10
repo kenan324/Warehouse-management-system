@@ -16,11 +16,5 @@ export interface SearchQuery {
     sort: string,
 }
 
-export const defaultSearchQuery : SearchQuery = {
-    page: 1,
-    order: "desc",
-    sort: "createdAt",
-}
-
 export type ParamType = Partial<ParamsProp>
 export type SearchQueryType = Partial<SearchQuery>

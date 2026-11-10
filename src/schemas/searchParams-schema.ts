@@ -13,7 +13,7 @@ const ACCEPTED_SORT_QUERY = [
 ] as const
 
 export const searchQuerySchema = z.object({
-    page: z.number().min(1),
-    order: z.enum(["asc", "desc"]),
-    sort: z.enum(ACCEPTED_SORT_QUERY),
+    page: z.coerce.number().min(1).default(1),
+    order: z.enum(["asc", "desc"]).default("desc"),
+    sort: z.enum(ACCEPTED_SORT_QUERY).default("createdAt"),
 })

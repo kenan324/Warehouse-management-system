@@ -5,7 +5,7 @@ import { itemService } from "@/service/ItemService";
 import CreateItems from "@/components/other/create-Items/CreateItems";
 import ItemTable from "@/components/table/ItemTable/ItemTable";
 import Pagination from "@/components/ui/Pagination/Pagination";
-import { defaultSearchQuery, ParamsProp, SearchQuery, SearchQueryType } from "@/type/searchParams";
+import { ParamsProp, SearchQuery, SearchQueryType } from "@/type/searchParams";
 import { searchQuerySchema } from "@/schemas/searchParams-schema";
 import { redirect } from "next/navigation";
 
@@ -17,17 +17,13 @@ export default async function Stock({
     const param = await searchParams;
     const PAGE_SIZE = 5;
 
-    const result = searchQuerySchema.safeParse(
-        {
-            page: Number(param.page) || 1,
-            order: param.order,
-            sort: param.sort, 
-        }
-    )
+    const result = searchQuerySchema.safeParse(param)
 
-    const query = result.success ?
-        result.data
-        : defaultSearchQuery
+    if(!result.success) {
+        redirect("/stock")
+    }
+
+    const query = result.data
 
     const{ items, totalItems, totalPages}= await itemService.getItemsPage(PAGE_SIZE, query);
 
@@ -44,6 +40,7 @@ export default async function Stock({
                 <>
                 <ItemTable tableItem={items}/>
                 <Pagination page={page} totalItems={totalItems} totalPages={totalPages} size={PAGE_SIZE} visiblePage={5}/> 
+                <p> page {query.page} sort {query.sort} order {query.order}</p>
                 </>
             ): (
                 <CreateItems/>
