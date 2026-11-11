@@ -2,6 +2,7 @@
 import { Item } from "@/type/item-types";
 import TypesenseClient from "@/config/typeSense"
 import { SearchQuery } from "@/type/searchParams";
+import { PAGE_SIZE } from "@/constants/global";
 
 const COLLECTION = "items"
 
@@ -12,7 +13,7 @@ type ItemsPage = {
 
 export const searchService = {
 
-  async searchItem(q: string): Promise<Item[]> {
+  async searchItem(q: string): Promise<ItemsPage> {
     const result = await TypesenseClient
     .collections<Item>(COLLECTION)
     .documents()
@@ -21,9 +22,12 @@ export const searchService = {
       query_by: "name, sku, productInfo.brand, productInfo.vendor",
       prefix: true,
       num_typos: 1,
-      per_page: 10,
+      per_page: PAGE_SIZE,
     });
-    return ( result.hits ?? []).map((h) => h.document as Item)
+    return {
+      items: ( result.hits ?? []).map((h) => h.document as Item),
+      totalItems: result.found,
+    }
   },
 
   async getItemsPage(limitCount: number, searchQuery: SearchQuery): Promise<ItemsPage>{

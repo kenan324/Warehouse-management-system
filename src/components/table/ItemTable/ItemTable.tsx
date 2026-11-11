@@ -99,6 +99,7 @@ export default function ItemTable({tableItem, pagination}: ItemTableProp) {
 
         if (!trimmed){
             setItems(tableItem)
+            setTotalItems(pagination.totalItems)
             return;
         }
 
@@ -110,13 +111,17 @@ export default function ItemTable({tableItem, pagination}: ItemTableProp) {
             if(!response.ok) {
                 throw new Error ("failed to search products")
             }
-            const items: Item[] = await response.json();
+            //update the items and total number of items
+            const {items, totalItems}= await response.json();
+            
             setItems(items)
+            setTotalItems(totalItems)
         }
 
         searchItems();
     }, [query, tableItem])
 
+    // set items from the page query 
     useEffect(()=> {
        setItems(tableItem)
     }, [tableItem])
