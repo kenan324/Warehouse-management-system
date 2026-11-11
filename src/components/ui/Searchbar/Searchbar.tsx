@@ -23,8 +23,10 @@ export default function Searchbar({
     }
 
     const handleText = (v: string) => {
-        return v.toLocaleLowerCase()
+        return v
+        .toLocaleLowerCase()
         .normalize("NFD")
+        .trim()
     }
 
     useEffect(() => {
