@@ -32,7 +32,7 @@ export const searchService = {
 
   async getItemsPage(limitCount: number, searchQuery: SearchQuery): Promise<ItemsPage>{
     const params : Record<string, any> = {
-      q: "*",
+      q: searchQuery.q,
       query_by: "name, sku, productInfo.brand, productInfo.vendor",
       sort_by: `${searchQuery.sort}:${searchQuery.order}`,
       page: searchQuery.page,
