@@ -11,6 +11,8 @@ import ItemControl from "../ItemControl/ItemControl";
 import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
 import { Order } from "@/type/searchParams";
 import { table } from "console";
+import Pagination from "@/components/ui/Pagination/Pagination";
+import { PAGE_SIZE } from "@/constants/global";
 
 const columns = [
     {
@@ -48,9 +50,21 @@ const columns = [
     }
 ]
 
-export default function ItemTable({tableItem}: {tableItem : Item[]}) {
+type Pagination = {
+    page: number,
+    totalItems: number,
+}
+
+interface ItemTableProp {
+    tableItem : Item[],
+    pagination: Pagination,
+}
+
+export default function ItemTable({tableItem, pagination}: ItemTableProp) {
 
     const [items, setItems] = useState<Item[]>(tableItem);
+    const [page, setPage] = useState(pagination.page);
+    const [totalItems, setTotalItems] = useState(pagination.totalItems);
     const [ query, setQuery ] = useState("");
     const router = useRouter();
 
@@ -186,6 +200,7 @@ export default function ItemTable({tableItem}: {tableItem : Item[]}) {
                         ))}
                     </TableBody>
                 </Table>
+                <Pagination page={page} totalItems={totalItems} size={PAGE_SIZE} visiblePage={5}/> 
             </div>
         </div>
     );
