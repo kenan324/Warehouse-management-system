@@ -9,7 +9,6 @@ import { number } from "zod";
 
 interface PaginationProp {
     page: number,
-    totalPages: number,
     visiblePage: number,
     totalItems: number,
     size: number
@@ -17,7 +16,6 @@ interface PaginationProp {
 
 const Pagination: React.FC<PaginationProp> = (
     {
-        totalPages,
         visiblePage,
         totalItems,
         size,
@@ -31,6 +29,8 @@ const Pagination: React.FC<PaginationProp> = (
     }, [page])
 
     // calculate item rage
+
+    const totalPages = Math.ceil(totalItems / size)
     
     const startItem = totalItems === 0 
         ? 0

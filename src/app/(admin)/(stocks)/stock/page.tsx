@@ -39,7 +39,7 @@ export default async function Stock({
             {itemsExist() ? ( 
                 <>
                 <ItemTable tableItem={items}/>
-                <Pagination page={page} totalItems={totalItems} totalPages={totalPages} size={PAGE_SIZE} visiblePage={5}/> 
+                <Pagination page={page} totalItems={totalItems} size={PAGE_SIZE} visiblePage={5}/> 
                 </>
             ): (
                 <CreateItems/>
