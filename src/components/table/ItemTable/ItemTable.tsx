@@ -13,6 +13,7 @@ import { Order } from "@/type/searchParams";
 import { table } from "console";
 import Pagination from "@/components/ui/Pagination/Pagination";
 import { PAGE_SIZE } from "@/constants/global";
+import { trim } from "firebase/firestore/pipelines";
 
 const columns = [
     {
@@ -89,37 +90,39 @@ export default function ItemTable({tableItem, pagination}: ItemTableProp) {
 
         const { page } = getSearchRef();
 
-        const stringRef = buildSearchString("/stock", { page: page, sort: sort, order: order})
+        const stringRef = buildSearchString("/stock", { page: page, sort: sort, order: order, q:query})
         router.push(stringRef)
     }
+    // add local query const because of a forever loop setQuery("*") default
+    const localQuery = query || "*"
 
     useEffect(() => {
-       
-        const trimmed = query.trim();
 
-        if (!trimmed){
-            setItems(tableItem)
-            setTotalItems(pagination.totalItems)
-            return;
+        const { q } = getSearchRef();
+
+        // to do change search conflict if statement 
+
+        // make sure that the search query does not conflict with the current getItemsPage() q
+        if (localQuery === q) {
+            return
         }
-
         const searchItems = async () => {
+
             const response = await fetch("api/products/search/" ,{
                 method: 'PUT',
-                body: JSON.stringify(trimmed),
+                body: JSON.stringify(localQuery),
             });
             if(!response.ok) {
                 throw new Error ("failed to search products")
             }
             //update the items and total number of items
             const {items, totalItems}= await response.json();
-            
             setItems(items)
             setTotalItems(totalItems)
         }
 
         searchItems();
-    }, [query, tableItem])
+    }, [localQuery])
 
     // set items from the page query 
     useEffect(()=> {
@@ -205,8 +208,9 @@ export default function ItemTable({tableItem, pagination}: ItemTableProp) {
                         ))}
                     </TableBody>
                 </Table>
-                <Pagination page={page} totalItems={totalItems} size={PAGE_SIZE} visiblePage={5}/> 
+                <Pagination page={page} totalItems={totalItems} size={PAGE_SIZE} visiblePage={5} q={query}/> 
             </div>
         </div>
+
     );
 }

@@ -11,7 +11,8 @@ interface PaginationProp {
     page: number,
     visiblePage: number,
     totalItems: number,
-    size: number
+    size: number,
+    q: string
 }
 
 const Pagination: React.FC<PaginationProp> = (
@@ -20,6 +21,7 @@ const Pagination: React.FC<PaginationProp> = (
         totalItems,
         size,
         page,
+        q
     }
 ) => {
     const [Page, setPage] = useState(page);
@@ -60,7 +62,7 @@ const Pagination: React.FC<PaginationProp> = (
 
         setPage(i);
 
-        const stringRef = buildSearchString("/stock", { page: String(i), sort: sort, order: order})
+        const stringRef = buildSearchString("/stock", { page: String(i), sort: sort, order: order, q:q })
         router.push(stringRef)
     } 
 
