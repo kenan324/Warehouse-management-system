@@ -10,6 +10,7 @@ export const getSearchRef =() => {
         page: param.get("page") || undefined,
         order: parseOrder(param.get("order")),
         sort: param.get("sort") || undefined,
+        q: param.get("q") || undefined,
     }
 }
 
@@ -17,7 +18,7 @@ export const buildSearchString = (path: string, query: ParamType) => {
     const param = new URLSearchParams();
 
     Object.entries(query).forEach(([key, v]) => {
-        if(v !== undefined && v !== null) {
+        if(v !== undefined && v !== null && v !== "") {
             param.set(key, v)
         }
     })
