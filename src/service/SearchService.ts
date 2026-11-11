@@ -8,7 +8,6 @@ const COLLECTION = "items"
 type ItemsPage = {
     items: Item[],
     totalItems: number,
-    totalPages: number,
 }
 
 export const searchService = {
@@ -38,12 +37,9 @@ export const searchService = {
 
     const result = await TypesenseClient.collections(COLLECTION).documents().search(params);
 
-    const totalPages = Math.ceil(result.found / limitCount)
-
     return {
       items: (result.hits?.map((h) => h.document as Item) ?? []),
       totalItems: result.found,
-      totalPages: totalPages
     }
   },
       

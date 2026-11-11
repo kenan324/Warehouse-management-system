@@ -25,7 +25,7 @@ export default async function Stock({
 
     const query = result.data
 
-    const{ items, totalItems, totalPages}= await searchService.getItemsPage(PAGE_SIZE, query)
+    const{ items, totalItems}= await searchService.getItemsPage(PAGE_SIZE, query)
 
     const page = Number(query.page);
 
@@ -38,8 +38,7 @@ export default async function Stock({
             <PageBreadcrumbNav pageTitle="Inventory" path="inventory/stock-items" />
             {itemsExist() ? ( 
                 <>
-                <ItemTable tableItem={items}/>
-                <Pagination page={page} totalItems={totalItems} size={PAGE_SIZE} visiblePage={5}/> 
+                <ItemTable tableItem={items} pagination={{page, totalItems}}/>
                 </>
             ): (
                 <CreateItems/>
