@@ -8,12 +8,14 @@ export interface ParamsProp {
     page?: string,
     order?: Order,
     sort?: string,
+    q?: string,
 }
 
 export interface SearchQuery {
     page: number,
     order: Order,
     sort: string,
+    q?: string,
 }
 
 export type ParamType = Partial<ParamsProp>
