@@ -10,10 +10,10 @@ import { useRouter } from "next/navigation";
 import ItemControl from "../ItemControl/ItemControl";
 import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
 import { Order } from "@/type/searchParams";
-import { table } from "console";
 import Pagination from "@/components/ui/Pagination/Pagination";
 import { PAGE_SIZE } from "@/constants/global";
 import { trim } from "firebase/firestore/pipelines";
+import { set } from "zod";
 
 const columns = [
     {
@@ -119,6 +119,7 @@ export default function ItemTable({tableItem, pagination}: ItemTableProp) {
             const {items, totalItems}= await response.json();
             setItems(items)
             setTotalItems(totalItems)
+            setPage(pagination.page) // update page state 
         }
 
         searchItems();

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Button from "../Button/Button";
 import { useRouter } from "next/navigation";
 import { buildSearchString, getSearchRef } from "@/utils/buildSearchRef/buildSearchRef";
-import { number } from "zod";
+
 
 
 interface PaginationProp {
@@ -27,8 +27,13 @@ const Pagination: React.FC<PaginationProp> = (
     const [Page, setPage] = useState(page);
 
     useEffect( () => {
+        // set the page to 1 when the user types 
+        if(q) {
+            setPage(1)
+            return
+        }
         setPage(page)
-    }, [page])
+    }, [page, q])
 
     // calculate item rage
 
