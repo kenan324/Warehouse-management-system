@@ -12,13 +12,15 @@ import InputLabel from "@/components/components-cards/InputLabel";
 import { Option } from "@/type/option-type";
 import { useItem } from "@/hook/Form-Hook/useForm";
 import { getSelectedOption } from "@/utils/options/options";
-import Textarea from "../textarea/Textarea"; 
+
 import Dropzone from "@/components/ui/Dropzone/Dropzone";
 import { MAX_IMAGE_FILES, TOTAL_SIZE_OF_IMAGES_BYTES } from "@/constants/global";
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { useFormStatus } from "react-dom";
 import { redirect } from "next/navigation";
-import NumberField from "../numberfield/NumberField";
+import NumberField from "../../numberfield/NumberField";
+import Textarea from "../../textarea/Textarea";
+
 
 const options: Option[]= [
     {

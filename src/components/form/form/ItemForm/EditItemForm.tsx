@@ -14,12 +14,14 @@ import { useItem } from "@/hook/Form-Hook/useForm";
 import { Item } from "@/type/item-types";
 import { updateActionFrom } from "@/action/item-action";
 import { getSelectedOption } from "@/utils/options/options";
-import Textarea from "../textarea/Textarea";
+
 import { useImage } from "@/hook/Form-Hook/useImage";
 import { ImageFile } from "@/type/image-types";
 import { useFormStatus } from "react-dom";
 import { redirect } from "next/navigation";
-import  NumberField from "../numberfield/NumberField"
+import NumberField from "../../numberfield/NumberField";
+import Textarea from "../../textarea/Textarea";
+
 
 const options: Option[]= [
     {
