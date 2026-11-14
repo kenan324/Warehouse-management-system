@@ -1,4 +1,4 @@
-import EditFrom from "@/components/form/form/EditItemForm";
+import EditFrom from "@/components/form/form/ItemForm/EditItemForm";
 import { imageSchema } from "@/schemas/image-schema";
 import { imageService } from "@/service/ImageService";
 import { itemService } from "@/service/ItemService";
