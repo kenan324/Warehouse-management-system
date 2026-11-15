@@ -111,7 +111,7 @@ export default function AddItemVariantsForm() {
                                 </InputLabel>
                                 <Input  id="name" name="name" placeholder="Enter here" min="1" max="20" required
                                 onChange={(e) => {
-                                    handleChange;
+                                    handleChange(e);
                                     setName(e.target.value)
                                 }}
                                 />
