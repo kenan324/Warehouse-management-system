@@ -5,6 +5,8 @@ import { Item } from "@/type/item-types";
 import { useState } from "react";
 
 export function useItem() {
+
+    const [ attributeOptions, setAttributeOptions ] = useState<string[]>([])
     
     // the user has to fill mandatory values before the form is valid
     type ItemFrom = Omit<Item, 'id'|'createdAt'>;
@@ -35,6 +37,10 @@ export function useItem() {
         setEditTextarea((prev) => !prev);
         
     }
+
+    const handleChangeOptions = (options: string[]) => {
+        setAttributeOptions(options)
+    }
     return {
         form,
         setForm,
@@ -42,5 +48,8 @@ export function useItem() {
         formValid,
         handleEditTextarea,
         editTextarea,
+        handleChangeOptions,
+        attributeOptions,
+        setAttributeOptions,
     }
 }
