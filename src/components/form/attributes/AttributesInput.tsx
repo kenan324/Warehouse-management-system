@@ -1,6 +1,5 @@
 import InputLabel from "@/components/components-cards/InputLabel";
 import React, { ChangeEvent, useEffect, useState } from "react";
-import { twMerge } from "tailwind-merge";
 
 interface InputProps {
     id?: string;
@@ -8,7 +7,7 @@ interface InputProps {
     placeholder?: string;
     attribute?: string;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void; // it can use the React change event because i want use server action for the value instead of onChangeOptions
-    options?: string[];
+    options: string[];
     onChangeOptions?: (options: string[]) => void;
     disabled?: boolean;
 }
@@ -19,26 +18,22 @@ const AttributesInput: React.FC<InputProps> = ({
     placeholder,
     attribute,
     onChange,
-    options: opt = [],
+    options,
     onChangeOptions,
     disabled,
 }) => {
 
     const [ text, setText ] = useState("")
-    const [ options, setOptions ] = useState<string[]>(opt)
-
-    useEffect(() => {
-        onChangeOptions?.(options)
-    }, [options, onChangeOptions]);
 
     const updateOptions = (option: string) => {
         // to check if the word is upper or love case sensitive 
-        setOptions((prev) => {
-            if(prev.some((o) => o.toLowerCase() === option.toLowerCase())){
-                return prev;
-            }
-            return [...prev, option];
-        });
+
+        const valid = options.some((o) => o.toLowerCase() === option.toLowerCase())
+
+        if(valid) return
+
+        onChangeOptions?.([...options, option])
+
     }
 
     const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -58,13 +53,13 @@ const AttributesInput: React.FC<InputProps> = ({
     }
 
     const handleDelete = (index: number) => {
-        setOptions(prev => prev.filter((_,i) => i !== index))
+        onChangeOptions?.(options.filter((_,i) => i !== index))
     }
 
     return (
         <div className="flex flex-row gap-5">
             <div className="flex flex-col gap-2">
-                <InputLabel>
+                <InputLabel htmlFor={id}>
                     Attribute
                 </InputLabel>
 
@@ -79,7 +74,7 @@ const AttributesInput: React.FC<InputProps> = ({
                 />
             </div>
             <div className="flex flex-col flex-1 gap-2">
-                <InputLabel>
+                <InputLabel htmlFor="attributes-options">
                     Possible Options
                 </InputLabel>
                 <div className="flex flex-wrap flex-1 min-w-30 text-left items-center border rounded-lg px-3 py-2 gap-2 border-transparent outline-none bg-[#f3f3f3] transition-all duration-500 focus-within:border-[#4a9dec] focus:border-[#4a9dec] focus-within:shadow-[0_0_0_7px_rgb(74_157_236/20%)] focus-within:bg-white
