@@ -159,7 +159,7 @@ export default function ItemGroupTable(
                         { items.map((item, i) => ( 
                             <TableRow key={item.id} className="group hover:bg-gray-100">
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
-                                    <input type="text" name="text" value={generateName(item.option)} onChange={(e) => handleChange(item.id, e.target.value)}/>
+                                    <span>{generateName(item.option)}</span>
                                 </TableCell>
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
                                     <input className="w-32" name="sku" placeholder="Enter here" min="1" max="20"
