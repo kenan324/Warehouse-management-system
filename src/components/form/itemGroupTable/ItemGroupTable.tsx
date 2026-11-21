@@ -106,31 +106,37 @@ interface ItemGroupTableProp {
     }>
     (e: React.ChangeEvent<T>) => void; 
     onChangeOptions?: (options: string[]) => void;
+}    
+interface Item {
+    id: string,
+    option: string
 }
 
 export default function ItemGroupTable(
     {name, options, onChange, onChangeOptions} : ItemGroupTableProp
 ) {
-    const generateName = () => {
-        return options.map((option) => `${name}/${option}`)
+    const generateName = (option: string) => {
+        return `${name}/${option}`
     }
 
-    const [items, setItems] = useState<string[]>(generateName());
+    const [items, setItems] = useState<Item[]>([]);
 
-
-    const handleDelete = (index: number) => {
-        onChangeOptions?.(options.filter((_,i) => i !== index));
+    const handleDelete = (id: string) => {
+        const updatedItem = items.filter((item) => item.id !== id)
+        setItems(updatedItem);
+        onChangeOptions?.(updatedItem.map((item) => item.option));
     };
 
+    const handleChange = (id: string, value: string) => {
 
-    const handleChange = (index: number, value: string) => {
-        setItems((prev) => prev.map((item, i) => (i === index ? value : item)))
-    }
+    };
 
     useEffect(() => {
-        setItems(generateName())
-    }, [name, options])
-    
+        setItems(options.map((option) => ({
+            id: crypto.randomUUID(),
+            option,
+        })))
+    }, [options])
     return(
         <div className="flex flex-col gap-y-3 mb-0">
             <div className="overflow-hidden rounded-x1 border border-gray-200 overflow-x-auto overflow-y-auto max-h-157.5">
@@ -151,9 +157,9 @@ export default function ItemGroupTable(
                     </TableHeader>
                     <TableBody>
                         { items.map((item, i) => ( 
-                            <TableRow key={i} className="group hover:bg-gray-100">
+                            <TableRow key={item.id} className="group hover:bg-gray-100">
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
-                                    <input type="text" name="text" value={item} onChange={(e) => handleChange(i, e.target.value)}/>
+                                    <input type="text" name="text" value={generateName(item.option)} onChange={(e) => handleChange(item.id, e.target.value)}/>
                                 </TableCell>
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
                                     <input className="w-32" name="sku" placeholder="Enter here" min="1" max="20"
@@ -205,7 +211,7 @@ export default function ItemGroupTable(
                                         className="flex h-10 w-10 items-center justify-center rounded-full! p-0"
                                         size="sm"
                                         variant="outline"
-                                        onClick={() => handleDelete(i)}
+                                        onClick={() => handleDelete(item.id)}
                                         >
                                             <BinIcon className="w-full h-full object-contain"/>
                                         </Button>
