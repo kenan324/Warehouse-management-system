@@ -2,12 +2,13 @@ import React from "react";
 import { twMerge } from "tailwind-merge";
 
 interface InputProps {
-    type?: "text" | "number" | "email" | "password" | string;
+    type?: "text" | "number" | "email" | "password" | "date";
     id?: string;
     name?: string;
     placeholder?: string;
     defaultValue?: string | number;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onClick?: React.MouseEventHandler<HTMLInputElement>;
     className?: string;
     min?: string;
     max?: string;
@@ -22,6 +23,7 @@ const Input: React.FC<InputProps> = ({
     placeholder,
     defaultValue,
     onChange,
+    onClick,
     className,
     min,
     max,
@@ -37,6 +39,7 @@ const Input: React.FC<InputProps> = ({
             placeholder={placeholder}
             defaultValue={defaultValue}
             onChange={onChange}
+            onClick={onClick}
             min={min}
             max={max}
             disabled={disabled}
