@@ -14,6 +14,7 @@ import Tshirt from "./t-shirt-svgrepo-com.svg"
 import MultipleTshirt from "./tshirt.png"
 import  X  from "./x.svg"
 import Search from "./search.svg"
+import Settings from "./icons8-settings.svg"
 export {
     EmployeeIcon,
     GridIcon,
@@ -31,4 +32,5 @@ export {
     MultipleTshirt,
     X,
     Search,
+    Settings,
 }
