@@ -82,7 +82,12 @@ export default function AddItemForm() {
         formValid,
         setForm,
         handleChange,
-    } = useItem();
+    } = useItem({   
+        name: "",
+        sku:  "",
+        unit:  "",
+        itemMasterStatus: "",
+    });
 
     const {
         arrayOfImages,

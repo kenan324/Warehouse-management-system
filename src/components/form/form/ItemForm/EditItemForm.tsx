@@ -93,7 +93,12 @@ export default function EditFrom(
         handleChange,
         editTextarea,
         handleEditTextarea,
-    } = useItem();
+    } = useItem({
+        name: "",
+        sku:  "",
+        unit:  "",
+        itemMasterStatus: "",
+    });
 
     const { 
         arrayOfImages,

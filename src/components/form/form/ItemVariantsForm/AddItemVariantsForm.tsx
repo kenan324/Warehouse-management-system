@@ -80,7 +80,12 @@ export default function AddItemVariantsForm() {
         handleChange,
         handleChangeOptions,
         attributeOptions
-    } = useItem();
+    } = useItem({
+        name: "",
+        sku:  [],
+        unit:  "",
+        itemMasterStatus: "",
+    });
 
     const {
         handleImageChange,
