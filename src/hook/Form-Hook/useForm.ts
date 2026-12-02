@@ -4,19 +4,11 @@
 import { Item } from "@/type/item-types";
 import { useState } from "react";
 
-export function useItem() {
+export function useItem<T extends Record<string, unknown>>(initialForm: T) {
 
     const [ attributeOptions, setAttributeOptions ] = useState<string[]>([])
-    
-    // the user has to fill mandatory values before the form is valid
-    type ItemFrom = Omit<Item, 'id'|'createdAt'>;
 
-    const [form, setForm] = useState<ItemFrom>({
-        name: "",
-        sku: "",
-        unit: "",
-        itemMasterStatus: "",
-    });
+    const [form, setForm] = useState<T>(initialForm);
 
     const [editTextarea, setEditTextarea] = useState(true)
 
