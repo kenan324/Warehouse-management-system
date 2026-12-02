@@ -7,11 +7,12 @@ interface InputProps {
     name?: string;
     placeholder?: string;
     defaultValue?: string | number;
+    value?: string | number;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onClick?: React.MouseEventHandler<HTMLInputElement>;
     className?: string;
-    min?: string;
-    max?: string;
+    min?: string | number;
+    max?: string | number;
     disabled?: boolean;
     required?: boolean;
 }
@@ -22,6 +23,7 @@ const Input: React.FC<InputProps> = ({
     name,
     placeholder,
     defaultValue,
+    value,
     onChange,
     onClick,
     className,
@@ -38,6 +40,7 @@ const Input: React.FC<InputProps> = ({
             name={name}
             placeholder={placeholder}
             defaultValue={defaultValue}
+            value={value}
             onChange={onChange}
             onClick={onClick}
             min={min}
