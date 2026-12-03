@@ -29,11 +29,16 @@ export const itemService = {
         }) as Item)
     },
 
-    async getById(id: string): Promise<Item> {
+    async getById(id: string): Promise<Item | null> {
         const docSnap = await getDoc(doc(db,COLLECTION,id));
+        
+        if(!docSnap.exists()) return null;
+
+        const data = docSnap.data()
         return {
-            ...docSnap.data(),
-            id: docSnap.id
+            ...data,
+            id: docSnap.id,
+            createdAt: data.createdAt?.toDate()
         } as Item
     },
 

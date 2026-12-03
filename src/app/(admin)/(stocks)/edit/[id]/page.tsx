@@ -2,6 +2,7 @@ import EditFrom from "@/components/form/form/ItemForm/EditItemForm";
 import { imageSchema } from "@/schemas/image-schema";
 import { imageService } from "@/service/ImageService";
 import { itemService } from "@/service/ItemService";
+import { error } from "console";
 import { redirect } from "next/navigation";
 
 
@@ -18,6 +19,10 @@ export default async function EditItem({
     };
     
     const item = await itemService.getById(id);
+
+    if(!item) {
+        throw new Error(`Item with id:${id} not found`)
+    }
 
     const imagesId = item.productInfo?.imagesID;
 
