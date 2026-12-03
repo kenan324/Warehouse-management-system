@@ -186,12 +186,12 @@ export default function ItemGroupTable(
                                     </Select>
                                 </TableCell>
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
-                                    <input className="w-27" name="upc" placeholder="Enter here" max="12"
+                                    <input className="w-27" name="upc" placeholder="Enter here" maxLength={12}
                                         onChange={onChange}
                                     />
                                 </TableCell>
                                 <TableCell className="border-b border-gray-100 px-3 py-2.5">
-                                    <input className="w-28" name="ean" placeholder="Enter here" min="8" max="13"
+                                    <input className="w-28" name="ean" placeholder="Enter here" min="8" maxLength={13}
                                         onChange={onChange}
                                     />
                                 </TableCell>

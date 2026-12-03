@@ -230,7 +230,7 @@ export default function AddItemForm() {
                             <InputLabel htmlFor="upc">
                                 UPC
                             </InputLabel>
-                            <Input id="upc" name="upc" placeholder="Enter here" max="12"
+                            <Input id="upc" name="upc" placeholder="Enter here" maxLength={12}
                             onChange={handleChange}
                             />
                         </div>
@@ -251,7 +251,7 @@ export default function AddItemForm() {
                             <InputLabel htmlFor="ean">
                                 EAN
                             </InputLabel>
-                            <Input id="ean" name="ean" placeholder="Enter here" min="8" max="13"
+                            <Input id="ean" name="ean" placeholder="Enter here" min="8" maxLength={13}
                             onChange={handleChange}
                             />
                         </div>
