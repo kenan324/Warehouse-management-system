@@ -3,7 +3,7 @@ import PageBreadcrumbNav from "@/components/components-cards/PageBreadcrumbNav";
 import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { submitActionFrom } from "@/action/item-action";
 import { initialActionState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
@@ -14,25 +14,9 @@ import { getSelectedOption } from "@/utils/options/options";
 import { useFormStatus } from "react-dom";
 import { Settings } from "@/icons";
 import InboundTable from "@/components/table/InboundTable/InboundTable";
-import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
-import { id } from "zod/locales";
-
-
-const options: Option[]= [
-    {
-        name: "vendor",
-        subOptions: [
-            { value: "Bingo", label: "bingo" },
-        ]
-    },
-    {
-    name: "purchaseOrder",
-        subOptions: [
-            { value: "PO-312313", label: "PO-312313" },
-            { value: "PO-313363", label: "PO-313363" },
-        ]
-    },
-];
+import { purchaseOrderItems } from "@/type/order-type/purchase-order";
+import { ReceiptEuro } from "lucide-react";
+import { purchaseOrderService } from "@/service/purchaseOrder";
 
 const items : purchaseOrderItems[]= [
     {
@@ -69,14 +53,19 @@ const items : purchaseOrderItems[]= [
         order:80
     }
 ]
+interface AddInboundFormProp {
+    setOptions: Option[]
+}
 
-export default function AddInboundForm() {
+export default function AddInboundForm({setOptions:Options} : AddInboundFormProp) {
 
     const [inboundItems, setInboundItems] = useState<purchaseOrderItems[]>(items)
+    const [options, setOptions] = useState<Option[]>(Options);
     const [state, formAction] = useActionState(
         submitActionFrom,
         initialActionState
     );
+    const [vendor_id, setVendor_id] = useState<string>("")
 
     const {
         form,
@@ -93,6 +82,28 @@ export default function AddInboundForm() {
     const handleClick = () => {
 
     }
+
+    useEffect(() => {
+        const changePurchaseOrder = async () => {
+
+
+            const purchaseOrder = await purchaseOrderService.searchPurchaseOrder(vendor_id);
+
+            const newSubOptions = purchaseOrder.map((PO) => ({
+                value: PO.id,
+                label: PO.id
+            }))
+
+            setOptions((prev) => 
+                prev.map((opt) => 
+                    opt.name === "purchaseOrder" 
+                    ? { ...opt, subOptions: newSubOptions}
+                    : opt
+                )
+            )
+        }
+        changePurchaseOrder();
+    }, [vendor_id])
 
     function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
@@ -117,10 +128,13 @@ export default function AddInboundForm() {
                             </InputLabel>
                             <Select
                                 id="vendor"
-                                name="vendor"                                 
+                                name="vendor"
                                 options={getSelectedOption(options, "vendor")}
                                 placeholder="Select an option"
-                                onChange={handleChange}
+                                onChange={(e) => {
+                                    handleChange;
+                                    setVendor_id(e.target.value)
+                                }}
                                 required
                             ></Select>
                         </div>
@@ -131,7 +145,7 @@ export default function AddInboundForm() {
                             </InputLabel>
                             <Select
                                 id="purchaseOrder"
-                                name="purchaseOrder"                                 
+                                name="purchaseOrder"            
                                 options={getSelectedOption(options, "purchaseOrder")}
                                 placeholder="Select an option"
                                 onChange={handleChange}
