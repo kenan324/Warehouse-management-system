@@ -11,6 +11,7 @@ interface SelectProps {
     id?: string;
     name?: string;
     defaultValue?: string;
+    value?: string
     onChange?: (e: React.ChangeEvent<HTMLSelectElement>) => void; 
     className?: string;
     placeholder?: string;
@@ -22,34 +23,45 @@ const Select: React.FC<SelectProps> = ({
     name,
     options,
     defaultValue = "",
+    value,
     onChange,
     className = "",
     placeholder = "Placeholder",
     required,
 }) => {
 
+    // check is the component is controlled 
+    const isControlled = value !== undefined
+
+    // selected state when the components is uncontrolled 
     const [selectedValue, setSelectedValue] = useState<string>(defaultValue)
 
+    const currentValue = isControlled ? value : selectedValue
+
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        const value = e.target.value;
-        setSelectedValue(value); // let the value be string for now
+        if(!isControlled){
+            setSelectedValue(e.target.value); // let the value be string for now
+        }
+        
         onChange?.(e);
     }
     useEffect(() => {
+        if(!isControlled){
         setSelectedValue(defaultValue);
-    }, [defaultValue]);
+        }
+    }, [defaultValue, isControlled]);
     return (
         <select
         id={id}
         name={name}
         className={
         twMerge(`appearance-none border rounded-lg px-3 py-2 border-transparent outline-none bg-[#f3f3f3] transition-all duration-500 hover:border-[#4a9dec] focus:border-[#4a9dec] focus:shadow-[0_0_0_7px_rgb(74_157_236/20%)] focus:bg-white
-            ${ selectedValue
+            ${ currentValue
                 ? "text-gray-800 dark:text-white/90"
                 : "text-gray-400 dark:text-gray-400"
             }
         `, className)}
-        value={selectedValue}
+        value={currentValue}
         onChange={handleChange}
         required={required}
         >
