@@ -66,9 +66,11 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
         initialActionState
     );
     const [vendor_id, setVendor_id] = useState<string>("")
+    const [purchaseOrder, setPurchaseOrder] = useState<string>("")
 
     const {
         form,
+        setForm,
         handleChange,
         formValid
     } = useItem({
@@ -85,8 +87,10 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
 
     useEffect(() => {
         const changePurchaseOrder = async () => {
-
-
+            //local state
+            setPurchaseOrder("");
+            //form state
+            setForm((prev) => ({ ...prev, purchaseOrder: ""}))
             const purchaseOrder = await purchaseOrderService.searchPurchaseOrder(vendor_id);
 
             const newSubOptions = purchaseOrder.map((PO) => ({
@@ -132,7 +136,7 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                                 options={getSelectedOption(options, "vendor")}
                                 placeholder="Select an option"
                                 onChange={(e) => {
-                                    handleChange;
+                                    handleChange(e);
                                     setVendor_id(e.target.value)
                                 }}
                                 required
@@ -145,10 +149,14 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                             </InputLabel>
                             <Select
                                 id="purchaseOrder"
-                                name="purchaseOrder"            
+                                name="purchaseOrder"  
+                                value={purchaseOrder}
                                 options={getSelectedOption(options, "purchaseOrder")}
                                 placeholder="Select an option"
-                                onChange={handleChange}
+                                onChange={(e) => {
+                                    handleChange(e);
+                                    setPurchaseOrder(e.target.value)
+                                }}
                                 required
                             ></Select>
                         </div>
