@@ -1,10 +1,38 @@
 import { db } from "@/config/firebase";
-import TypesenseClient from "@/config/typeSense";
-import { purchaseOrder } from "@/type/order-type/purchase-order";
-import { collection, getDocs, query, where } from "firebase/firestore";
+import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
+import { collection, doc, getDoc, getDocs, limit, query, where } from "firebase/firestore";
+import { itemService } from "./ItemService";
 
 
 const COLLECTION = "purchaseOrder";
+
+async function getItems(items: Record<string, {item_id: string, order: number}>) {
+    
+    if(!items) return null;
+    // get the vale from item in firestore
+    const entries = Object.values(items)
+
+    try {
+        const Items = await Promise.all(
+            entries.map( 
+                async({ item_id, order}) => {
+                    const item = await itemService.getById(item_id)
+                    // fetch and return item object
+                    if(!item) {
+                        throw new Error(`Item not found: id:${item_id}`)
+                    }
+                    
+                    return { item, order }
+                }
+            )
+        )
+        return Items as purchaseOrderItems[];
+    } catch (error) {
+        throw error
+    }
+    
+    
+}
 
 export const purchaseOrderService = {
 
@@ -33,4 +61,21 @@ export const purchaseOrderService = {
         }) as purchaseOrder)
         
     },
+
+    async getPurchaseOrderById(id: string) : Promise<purchaseOrder> {
+        const dbRef = collection(db, COLLECTION)
+        const q = query(dbRef, where("id", "==", id), limit(1))
+        
+        const docSnap = await getDocs(q)
+        
+        const data = docSnap.docs[0].data()
+
+        const items = await getItems(data.item);
+
+        return {
+            id: data.id,
+            vendorId: data.id_vendor,
+            purchaseOrderItems: items,
+        } as purchaseOrder
+    }
 }
