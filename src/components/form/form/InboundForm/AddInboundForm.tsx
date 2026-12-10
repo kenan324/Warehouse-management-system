@@ -14,59 +14,25 @@ import { getSelectedOption } from "@/utils/options/options";
 import { useFormStatus } from "react-dom";
 import { Settings } from "@/icons";
 import InboundTable from "@/components/table/InboundTable/InboundTable";
-import { purchaseOrderItems } from "@/type/order-type/purchase-order";
+import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
 import { ReceiptEuro } from "lucide-react";
 import { purchaseOrderService } from "@/service/purchaseOrder";
 
-const items : purchaseOrderItems[]= [
-    {
-        item: {
-            id: "1",
-            name: "Wireless Bluetooth Headphones",
-            sku: "SKU-002",
-            itemMasterStatus: "In Stock",
-            createdAt: new Date("2025-12-02"),
-            unit: "Each"
-        },
-        order:2
-    },
-    {
-        item: {
-            id: "2",
-            name: "Espressos Machine",
-            sku: "SKU-001",
-            itemMasterStatus: "In Stock",
-            createdAt: new Date("2023-07-03"),
-            unit: "Each"
-        },
-        order:10
-    },
-    {
-        item: {
-            id: "3",
-            name: "Coffee mug",
-            sku: "SKU-003",
-            itemMasterStatus: "In Stock",
-            createdAt: new Date("2023-07-03"),
-            unit: "Each"
-        },
-        order:80
-    }
-]
+
 interface AddInboundFormProp {
     setOptions: Option[]
 }
 
 export default function AddInboundForm({setOptions:Options} : AddInboundFormProp) {
 
-    const [inboundItems, setInboundItems] = useState<purchaseOrderItems[]>(items)
     const [options, setOptions] = useState<Option[]>(Options);
     const [state, formAction] = useActionState(
         submitActionFrom,
         initialActionState
     );
     const [vendor_id, setVendor_id] = useState<string>("")
-    const [purchaseOrder, setPurchaseOrder] = useState<string>("")
+    const [purchaseOrder_id, setPurchaseOrder_id] = useState<string>("")
+    const [purchaseOrder, setPurchaseOrder] = useState<purchaseOrder | undefined>(undefined)
 
     const {
         form,
@@ -84,12 +50,16 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     const handleClick = () => {
 
     }
+    
+    const handleChangePurchaseOrder = (e: React.ChangeEvent<HTMLSelectElement>) => {
+        handleChange(e);
+        setPurchaseOrder_id(e.target.value)
+    }
 
     useEffect(() => {
-        const changePurchaseOrder = async () => {
-            //local state
-            setPurchaseOrder("");
-            //form state
+        const changePurchaseOrderOption = async () => {
+            // clear PO value in input
+            setPurchaseOrder(undefined)
             setForm((prev) => ({ ...prev, purchaseOrder: ""}))
             const purchaseOrder = await purchaseOrderService.searchPurchaseOrder(vendor_id);
 
@@ -106,8 +76,23 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                 )
             )
         }
-        changePurchaseOrder();
+        changePurchaseOrderOption();
     }, [vendor_id])
+
+    useEffect(() => {
+        if (!purchaseOrder_id) {
+            setPurchaseOrder(undefined)
+            return
+        }
+        const changePurchaseOrder = async() => {
+            const purchaseOrder = await purchaseOrderService.getPurchaseOrderById(purchaseOrder_id)
+            setPurchaseOrder(purchaseOrder)
+        }
+        changePurchaseOrder()
+    }, [purchaseOrder_id])
+
+    // check does the purchaseOrderItems has a value 
+    const hasItems = Object.keys(purchaseOrder?.purchaseOrderItems ?? {}).length > 0
 
     function SubmitButton({formValid}: {formValid: boolean}) {
         const { pending } = useFormStatus();
@@ -150,13 +135,10 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                             <Select
                                 id="purchaseOrder"
                                 name="purchaseOrder"  
-                                value={purchaseOrder}
+                                value={purchaseOrder?.id}
                                 options={getSelectedOption(options, "purchaseOrder")}
                                 placeholder="Select an option"
-                                onChange={(e) => {
-                                    handleChange(e);
-                                    setPurchaseOrder(e.target.value)
-                                }}
+                                onChange={handleChangePurchaseOrder}
                                 required
                             ></Select>
                         </div>
@@ -193,14 +175,12 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                         </div>
                     </div>
                 </ComponentsCard>
-                { inboundItems.length > 0 ? (
+                { hasItems && (
                     <ComponentsCard title="Items">
-                    <InboundTable
-                        tableItem={inboundItems}
-                    />
+                        <InboundTable
+                        items={purchaseOrder?.purchaseOrderItems ?? []}
+                        />
                     </ComponentsCard>
-                ) : (
-                     <></>
                 )}
             </div>
             <SubmitButton formValid={!formValid}></SubmitButton>

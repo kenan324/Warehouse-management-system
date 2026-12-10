@@ -87,6 +87,12 @@ export default function InboundTable({items: tableItems}: InboundTableProp) {
     const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         if (e.key === "Enter") e.currentTarget.blur() 
     }
+
+    // update tableItems
+    useEffect(() => {
+        setInboundItems(inboundItem)
+    }, [tableItems]);
+
     return(
         <div className="flex flex-col gap-y-3 mb-0 w-3/4 ">
             <div className="overflow-hidden rounded-x1 border border-gray-200">
