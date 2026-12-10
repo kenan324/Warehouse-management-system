@@ -3,8 +3,8 @@ import {Table, TableBody, TableCell, TableHeader, TableRow } from "../../ui/Tabl
 import Button from "../../ui/Button/Button";
 import { BinIcon, PlusIcon } from "@/icons";
 import React, { ChangeEvent, useEffect, useState } from "react";
-import NumberField from "../numberfield/NumberField";
-import Select from "../select/Select";
+import NumberField from "../../form/numberfield/NumberField";
+import Select from "../../form/select/Select";
 import { getSelectedOption } from "@/utils/options/options";
 import { Option } from "@/type/option-type";
 

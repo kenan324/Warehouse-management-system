@@ -16,7 +16,7 @@ import { useImage } from "@/hook/Form-Hook/useImage";
 import { useFormStatus } from "react-dom";
 import Textarea from "../../textarea/Textarea";
 import AttributesInput from "../../attributes/AttributesInput";
-import ItemGroupTable from "../../itemGroupTable/ItemGroupTable";
+import ItemGroupTable from "../../../table/itemGroupTable/ItemGroupTable";
 
 
 
