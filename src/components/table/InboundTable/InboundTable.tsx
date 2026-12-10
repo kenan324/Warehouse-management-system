@@ -52,15 +52,41 @@ export default function InboundTable({items: tableItems}: InboundTableProp) {
 
     const [inboundItems, setInboundItems] = useState<inboundItem[]>(inboundItem);
 
-    const handleChange = (id: string, value: number) => {
+    const handleChange = (id: string, field: string, value: number) => {
         setInboundItems((prev) => 
             prev.map((inboundItem) => inboundItem.item.id === id 
-                ? { ...inboundItem, numberReceived: value}
+                ? { ...inboundItem, [field]: value}
                 : inboundItem
             )
         );
     }
 
+    const handleBlur = (id: string, field: string, value: number) => {
+        // handle received and damage quantity inputs 
+        setInboundItems((prev) => 
+                prev.map((inboundItem) => {
+                    if (inboundItem.item.id !== id) return inboundItem;
+
+                    const ordered = inboundItem.numberOrdered;
+
+                    // calculate the value is exceeded the order quantity
+                    // verify does the value is no negative or undefined, use 0
+                    const val = Math.min(Math.max(0, value || 0), ordered);
+                    const rest = ordered - val
+                    
+                    // for now change only two values 
+                    return field === "numberReceived" 
+                        ? { ...inboundItem, numberReceived: val, numberDamaged: rest}
+                        : { ...inboundItem, numberReceived: rest, numberDamaged: val}
+                }
+
+            )
+        );
+    }
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === "Enter") e.currentTarget.blur() 
+    }
     return(
         <div className="flex flex-col gap-y-3 mb-0 w-3/4 ">
             <div className="overflow-hidden rounded-x1 border border-gray-200">
@@ -90,19 +116,24 @@ export default function InboundTable({items: tableItems}: InboundTableProp) {
                                 </TableCell>
                                 <TableCell className="h-10  border-b border-gray-100 pr-3 py-2.5">
                                     <Input 
-                                        
                                         name="numberReceived"
                                         type="number"
                                         value={inboundItem.numberReceived === 0 ? "" : inboundItem.numberReceived} 
-                                        onChange={(e) => handleChange(inboundItem.item.id, Number(e.target.value))} 
+                                        placeholder="0" 
+                                        onChange={(e) => handleChange(inboundItem.item.id, "numberReceived",Number(e.target.value))}
+                                        onBlur={(e) => handleBlur(inboundItem.item.id, "numberReceived", Number(e.target.value))} 
+                                        onKeyDown={(e) => handleKeyDown(e)}
                                         min={0}>
                                     </Input>
                                 </TableCell>
                                 <TableCell className="h-10 border-b border-gray-100 pr-3 py-2.5 ">
                                     <Input 
-                        
                                         name="numberDamaged"
                                         type="number" 
+                                        value={inboundItem.numberDamaged === 0 ? "" : inboundItem.numberDamaged}
+                                        onChange={(e) => handleChange(inboundItem.item.id, "numberDamaged",Number(e.target.value))}
+                                        onBlur={(e) => handleBlur(inboundItem.item.id, "numberDamaged", Number(e.target.value))} 
+                                        onKeyDown={(e) => handleKeyDown(e)}
                                         placeholder="0" 
                                         min={0}>
                                     </Input>
