@@ -17,6 +17,7 @@ import InboundTable from "@/components/table/InboundTable/InboundTable";
 import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
 import { ReceiptEuro } from "lucide-react";
 import { purchaseOrderService } from "@/service/purchaseOrder";
+import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
 
 
 interface AddInboundFormProp {
@@ -33,6 +34,8 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     const [vendor_id, setVendor_id] = useState<string>("")
     const [purchaseOrder_id, setPurchaseOrder_id] = useState<string>("")
     const [purchaseOrder, setPurchaseOrder] = useState<purchaseOrder | undefined>(undefined)
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [inboundOrder_id, setInboundOrder_id] = useState<string>("")
 
     const {
         form,
@@ -48,12 +51,17 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     }
 
     const handleClick = () => {
-
+        setIsModalOpen((prev) => !prev)
     }
     
     const handleChangePurchaseOrder = (e: React.ChangeEvent<HTMLSelectElement>) => {
         handleChange(e);
         setPurchaseOrder_id(e.target.value)
+    }
+
+    const handleChangeInboundOrder = (e: React.ChangeEvent<HTMLInputElement>) => {
+        handleChange(e);
+        setInboundOrder_id(e.target.value)
     }
 
     useEffect(() => {
@@ -149,7 +157,8 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                                 </InputLabel>
                                 <div className="relative w-full flex items-center justify-center">
                                     <Input id="inboundOrder" name="inboundOrder" placeholder="Enter here" max="20"
-                                    onChange={handleChange}
+                                    value={inboundOrder_id}
+                                    onChange={handleChangeInboundOrder}
                                     className="relative w-full pr-12"
                                     />
                                     <button
@@ -163,6 +172,11 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                                     </button>
                                 </div>
                             </div>
+                            <GenerateID_Modal 
+                                open={isModalOpen}
+                                onOpenChange={handleClick}
+                                generatedId={setInboundOrder_id}
+                            />
                         </div>
                         <div className="flex flex-col gap-2">
                             <InputLabel htmlFor="receivedDate" >

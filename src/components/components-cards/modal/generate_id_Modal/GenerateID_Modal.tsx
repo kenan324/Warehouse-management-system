@@ -1,0 +1,122 @@
+import Input from "@/components/form/input/InputField";
+import { Dialog, DialogContent } from "@/components/ui/Dialog/dialog";
+import { cn } from "cn";
+import InputLabel from "../../InputLabel";
+import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
+import { string } from "zod";
+
+interface GenerateIdModalProps {
+    open: boolean;
+    onOpenChange: (open: boolean) => void;
+    generatedId: (id: string) => void
+}
+
+/* 
+<Input  id="prefix" name="prefix-id" placeholder="Like PO" min="1" max="20" required
+    className="bg-[#eeeaea]"
+                        
+    for some reason bg has to be darker than the form inputs
+    , even though the have they have the same css style*
+            
+*/
+interface ID {
+    prefix: string,
+    suffix: string,
+}
+
+const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
+    open,
+    onOpenChange,
+    generatedId,
+}) => {
+
+    const [idPart, setIdPart] = useState<ID>({
+        prefix: "",
+        suffix: "",
+    });
+
+    const handleCancel = () => {
+        onOpenChange(false)
+    }
+
+    const handleSave = () => {
+        generatedId(`${idPart.prefix}-${idPart.suffix}`)
+        onOpenChange(false)
+    }
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { id, value } = e.target;
+
+        setIdPart((prev) => ({
+            ...prev,
+            [id]: value
+        }))
+    }
+
+    return(
+        <Dialog open={open} onOpenChange={onOpenChange}>
+            <DialogContent  className={cn(`flex flex-col w-130! h-67.5! max-h-none! max-w-none! overflow-hidden p-0 gap-0 rounded-2xl border border-gray-200 bg-white`)}>
+                <p className={` text-xl m-2 pl-2 pr-2 mb-2 pb-1 border-b border-gray-400`}
+                >Configure your purchaseOrder ID </p>
+
+                <div className=" flex flex-1 flex-row gap-5 m-3 justify-center items-center border-b border-gray-400">
+                    <div className="flex flex-col gap-2">
+                        <InputLabel htmlFor="prefix-id">
+                        Prefix
+                        </InputLabel>
+                        <Input  
+                            id="prefix" 
+                            name="prefix-id" 
+                            value={idPart.prefix}
+                            onChange={handleChange}
+                            placeholder="Like PO" 
+                            min="1" 
+                            max="20" 
+                            className="bg-[#eeeaea]"
+                            required
+                        />
+                    </div>
+                    <div className="flex justify-center items-center">
+                        <p className="text-lg">-</p>
+                    </div>
+                    <div className="flex flex-col gap-2">
+                        <InputLabel htmlFor="suffix-id">
+                        Numeric
+                        </InputLabel>
+                        <Input  
+                            id="suffix" 
+                            name="suffix-id" 
+                            value={idPart.suffix}
+                            onChange={handleChange}
+                            placeholder="Enter here" 
+                            min="1" 
+                            max="20"  
+                            className="bg-[#eeeaea]"
+                            required
+                        />
+                    </div>
+                </div>
+                <div className="mb-3 ml-3">
+                    <div className="flex gap-3 items-center">
+                        <Button 
+                        size="lg"
+                        className={"bg-[#0A66C2]  text-white hover:bg-[#16437E] focus:bg-[#16437E] active:bg-[#09223b] active:text-white/70"}
+                        onClick={handleSave}
+                        >
+                            Save
+                        </Button>
+                        <Button 
+                        size="lg" 
+                        variant="outline"
+                        onClick={handleCancel}
+                        >
+                            Cancel
+                        </Button>
+                    </div>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+export default GenerateID_Modal;
