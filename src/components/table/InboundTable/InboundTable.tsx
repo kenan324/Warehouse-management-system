@@ -2,7 +2,7 @@
 import Image from "next/image";
 import {Table, TableBody, TableCell, TableHeader, TableRow } from "../../ui/Table/Table";
 import { Item } from "@/type/item-types";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Input from "@/components/form/input/InputField";
 import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
 
@@ -31,36 +31,32 @@ const columns = [
 ]
 
 export interface inboundItem {
-    id: string;
-    name: string;
-    sku: string;
+    item: Item,
     numberOrdered: number,
     numberReceived?: number,
     numberDamaged?: number
 }
 
 interface InboundTableProp {
-    tableItem : purchaseOrderItems[],
+    items : purchaseOrderItems[],
 }
 
-export default function InboundTable({tableItem}: InboundTableProp) {
+export default function InboundTable({items: tableItems}: InboundTableProp) {
 
-    const inboundItem: inboundItem[] = tableItem.map(({item, order}) => ({
-            id: item.id,
-            name: item.name,
-            sku: item.sku,
+    const inboundItem: inboundItem[] = tableItems.map(({item, order}) => ({
+            item: item,
             numberOrdered: order,
             numberReceived: order,
             numberDamaged: 0,
     }))
 
-    const [items, setItems] = useState<inboundItem[]>(inboundItem);
+    const [inboundItems, setInboundItems] = useState<inboundItem[]>(inboundItem);
 
     const handleChange = (id: string, value: number) => {
-        setItems((prev) => 
-            prev.map((item) => item.id === id 
-                ? { ...item, numberReceived: value}
-                : item
+        setInboundItems((prev) => 
+            prev.map((inboundItem) => inboundItem.item.id === id 
+                ? { ...inboundItem, numberReceived: value}
+                : inboundItem
             )
         );
     }
@@ -81,24 +77,24 @@ export default function InboundTable({tableItem}: InboundTableProp) {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {items.map((item) => (
-                            <TableRow key={item.id} className="group hover:bg-gray-100">
+                        {inboundItems.map((inboundItem) => (
+                            <TableRow key={inboundItem.item.id} className="group hover:bg-gray-100">
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
-                                    {item.name}
+                                    {inboundItem.item.name}
                                 </TableCell>
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
-                                    {item.sku}
+                                    {inboundItem.item.sku}
                                 </TableCell>
                                 <TableCell className="h-10  border-b border-gray-100 px-3 py-2.5">
-                                    {item.numberOrdered}
+                                    {inboundItem.numberOrdered}
                                 </TableCell>
                                 <TableCell className="h-10  border-b border-gray-100 pr-3 py-2.5">
                                     <Input 
                                         
                                         name="numberReceived"
                                         type="number"
-                                        value={item.numberReceived === 0 ? "" : item.numberReceived} 
-                                        onChange={(e) => handleChange(item.id, Number(e.target.value))} 
+                                        value={inboundItem.numberReceived === 0 ? "" : inboundItem.numberReceived} 
+                                        onChange={(e) => handleChange(inboundItem.item.id, Number(e.target.value))} 
                                         min={0}>
                                     </Input>
                                 </TableCell>
