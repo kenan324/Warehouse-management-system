@@ -10,6 +10,8 @@ interface InputProps {
     value?: string | number;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     onClick?: React.MouseEventHandler<HTMLInputElement>;
+    onBlur?: (e: React.FocusEvent<HTMLInputElement>) => void
+    onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void
     className?: string;
     min?: string | number;
     max?: string | number;
@@ -28,6 +30,8 @@ const Input: React.FC<InputProps> = ({
     value,
     onChange,
     onClick,
+    onBlur,
+    onKeyDown,
     className,
     min,
     max,
@@ -47,6 +51,8 @@ const Input: React.FC<InputProps> = ({
             value={value}
             onChange={onChange}
             onClick={onClick}
+            onKeyDown={onKeyDown}
+            onBlur={onBlur}
             min={min}
             max={max}
             maxLength={maxLength}
