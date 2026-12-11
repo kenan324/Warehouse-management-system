@@ -45,13 +45,24 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
         onOpenChange(false)
     }
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { id, value } = e.target;
-
+    const handlePrefixChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        
         setIdPart((prev) => ({
             ...prev,
-            [id]: value
+            prefix : value
         }))
+    }
+
+    const handleSuffixChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+
+        if(/^\d*$/.test(e.target.value)) {
+             setIdPart((prev) => ({
+            ...prev,
+            suffix : value
+            }))
+        }
     }
 
     return(
@@ -69,7 +80,7 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
                             id="prefix" 
                             name="prefix-id" 
                             value={idPart.prefix}
-                            onChange={handleChange}
+                            onChange={handlePrefixChange}
                             placeholder="Like PO" 
                             min="1" 
                             max="20" 
@@ -88,10 +99,10 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
                             id="suffix" 
                             name="suffix-id" 
                             value={idPart.suffix}
-                            onChange={handleChange}
+                            onChange={handleSuffixChange}
                             placeholder="Enter here" 
-                            min="1" 
-                            max="20"  
+                            min="1"
+                            max="20"
                             className="bg-[#eeeaea]"
                             required
                         />
