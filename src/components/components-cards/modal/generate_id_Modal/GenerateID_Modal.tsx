@@ -65,6 +65,10 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
         }
     }
 
+    const isInputValid = !Object.values(idPart)
+    .filter(v => typeof v === "string")
+    .every(v => v.trim().length > 0)
+
     return(
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent  className={cn(`flex flex-col w-130! h-67.5! max-h-none! max-w-none! overflow-hidden p-0 gap-0 rounded-2xl border border-gray-200 bg-white`)}>
@@ -73,7 +77,7 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
 
                 <div className=" flex flex-1 flex-row gap-5 m-3 justify-center items-center border-b border-gray-400">
                     <div className="flex flex-col gap-2">
-                        <InputLabel htmlFor="prefix-id">
+                        <InputLabel htmlFor="prefix-id" value={idPart.prefix}>
                         Prefix
                         </InputLabel>
                         <Input  
@@ -92,17 +96,18 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
                         <p className="text-lg">-</p>
                     </div>
                     <div className="flex flex-col gap-2">
-                        <InputLabel htmlFor="suffix-id">
+                        <InputLabel htmlFor="suffix-id" value={idPart.suffix}>
                         Numeric
                         </InputLabel>
                         <Input  
                             id="suffix" 
                             name="suffix-id" 
+                            inputMode="numeric"
                             value={idPart.suffix}
                             onChange={handleSuffixChange}
                             placeholder="Enter here" 
-                            min="1"
-                            max="20"
+                            maxLength={12}
+                            min={1}
                             className="bg-[#eeeaea]"
                             required
                         />
@@ -114,6 +119,7 @@ const GenerateID_Modal: React.FC<GenerateIdModalProps> = ({
                         size="lg"
                         className={"bg-[#0A66C2]  text-white hover:bg-[#16437E] focus:bg-[#16437E] active:bg-[#09223b] active:text-white/70"}
                         onClick={handleSave}
+                        disabled={isInputValid}
                         >
                             Save
                         </Button>
