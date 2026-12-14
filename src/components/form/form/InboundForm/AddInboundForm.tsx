@@ -14,8 +14,7 @@ import { getSelectedOption } from "@/utils/options/options";
 import { useFormStatus } from "react-dom";
 import { Settings } from "@/icons";
 import InboundTable from "@/components/table/InboundTable/InboundTable";
-import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
-import { ReceiptEuro } from "lucide-react";
+import { purchaseOrder } from "@/type/order-type/purchase-order";
 import { purchaseOrderService } from "@/service/purchaseOrder";
 import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
 
@@ -94,6 +93,9 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
         }
         const changePurchaseOrder = async() => {
             const purchaseOrder = await purchaseOrderService.getPurchaseOrderById(purchaseOrder_id)
+            
+            if (purchaseOrder === null) return
+                
             setPurchaseOrder(purchaseOrder)
         }
         changePurchaseOrder()

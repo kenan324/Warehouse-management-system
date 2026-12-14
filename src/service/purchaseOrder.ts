@@ -62,11 +62,13 @@ export const purchaseOrderService = {
         
     },
 
-    async getPurchaseOrderById(id: string) : Promise<purchaseOrder> {
+    async getPurchaseOrderById(id: string) : Promise<purchaseOrder | null> {
         const dbRef = collection(db, COLLECTION)
         const q = query(dbRef, where("id", "==", id), limit(1))
         
         const docSnap = await getDocs(q)
+
+        if (docSnap.empty) return null
         
         const data = docSnap.docs[0].data()
 
