@@ -17,6 +17,7 @@ import InboundTable from "@/components/table/InboundTable/InboundTable";
 import { purchaseOrder } from "@/type/order-type/purchase-order";
 import { purchaseOrderService } from "@/service/purchaseOrder";
 import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
+import { inboundOrderService } from "@/service/inboundOrder";
 
 
 interface AddInboundFormProp {
@@ -100,6 +101,21 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
         }
         changePurchaseOrder()
     }, [purchaseOrder_id])
+
+    
+    useEffect(() => {
+        let flag = false
+
+        const  getPurchaseOrderId = async () => {
+            const id = await inboundOrderService.getInboundOrderId();
+            console.log(id)
+            setInboundOrder_id(id);
+        }
+        getPurchaseOrderId()
+
+        return () => { flag = true }
+    }, [])
+
 
     // check does the purchaseOrderItems has a value 
     const hasItems = Object.keys(purchaseOrder?.purchaseOrderItems ?? {}).length > 0
