@@ -116,12 +116,12 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     useEffect(() => {
         let flag = false
 
-        const  getPurchaseOrderId = async () => {
+        const  getInboundOrderId = async () => {
             const id = await inboundOrderService.getInboundOrderId();
 
-            handleInboundOrderAction(id)
+            if (!flag) handleInboundOrderAction(id);
         }
-        getPurchaseOrderId()
+        getInboundOrderId()
 
         return () => { flag = true }
     }, [])
