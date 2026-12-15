@@ -28,6 +28,15 @@ export const inboundOrderService = {
         });
     },
 
+    async doesIdExist(id: string): Promise<boolean> {
+        const dbRef = collection(db, COLLECTION)
+        const q = query(dbRef, where("id", "==", id), limit(1))
+                
+        const docSnap = await getDocs(q)
+        
+        return !docSnap.empty
+    },
+
     // get inbound order id is a function for loading or generating id from db
 
     // the local storage is a temporary solution for storing 
@@ -45,5 +54,5 @@ export const inboundOrderService = {
                 return id
             })
             .finally(() => {idPromise = null});
-    }
+    },
 }
