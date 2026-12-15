@@ -18,6 +18,7 @@ import { purchaseOrder } from "@/type/order-type/purchase-order";
 import { purchaseOrderService } from "@/service/purchaseOrder";
 import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
 import { inboundOrderService } from "@/service/inboundOrder";
+import { string } from "zod";
 
 
 interface AddInboundFormProp {
@@ -45,6 +46,7 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     } = useItem({
         vendor: "",
         purchaseOrder: "",
+        inboundOrder: "",
     })
 
     const handleAction = async(formData: FormData) => {
@@ -62,6 +64,15 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     const handleChangeInboundOrder = (e: React.ChangeEvent<HTMLInputElement>) => {
         handleChange(e);
         setInboundOrder_id(e.target.value)
+    }
+
+    const handleInboundOrderAction = (id: string) => {
+        setInboundOrder_id(id);
+
+        setForm((prev) => ({
+            ...prev,
+            inboundOrder: id
+        }))
     }
 
     useEffect(() => {
@@ -101,15 +112,14 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
         }
         changePurchaseOrder()
     }, [purchaseOrder_id])
-
-    
+ 
     useEffect(() => {
         let flag = false
 
         const  getPurchaseOrderId = async () => {
             const id = await inboundOrderService.getInboundOrderId();
-            console.log(id)
-            setInboundOrder_id(id);
+
+            handleInboundOrderAction(id)
         }
         getPurchaseOrderId()
 
@@ -170,7 +180,7 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                         </div>
                         <div className="flex flex-row w-full">
                             <div className="flex flex-col gap-2 w-full">
-                                <InputLabel htmlFor="inboundOrder" >
+                                <InputLabel htmlFor="inboundOrder" value={form.inboundOrder}>
                                     Inbound Order
                                 </InputLabel>
                                 <div className="relative w-full flex items-center justify-center">
@@ -178,6 +188,8 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                                     value={inboundOrder_id}
                                     onChange={handleChangeInboundOrder}
                                     className="relative w-full pr-12"
+                                    required
+                                    readOnly
                                     />
                                     <button
                                         type="button"
@@ -193,7 +205,7 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                             <GenerateID_Modal 
                                 open={isModalOpen}
                                 onOpenChange={handleClick}
-                                generatedId={setInboundOrder_id}
+                                generatedId={handleInboundOrderAction}
                             />
                         </div>
                         <div className="flex flex-col gap-2">
