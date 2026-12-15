@@ -19,6 +19,7 @@ import { purchaseOrderService } from "@/service/purchaseOrder";
 import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
 import { inboundOrderService } from "@/service/inboundOrder";
 import { string } from "zod";
+import InboundOrderModal from "@/components/components-cards/modal/components/inboundOrderModal";
 
 
 interface AddInboundFormProp {
@@ -202,10 +203,10 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
                                     </button>
                                 </div>
                             </div>
-                            <GenerateID_Modal 
-                                open={isModalOpen}
-                                onOpenChange={handleClick}
-                                generatedId={handleInboundOrderAction}
+                            <InboundOrderModal
+                            open={isModalOpen}
+                            onOpenChange={handleClick}
+                            inboundOrderId={handleInboundOrderAction}
                             />
                         </div>
                         <div className="flex flex-col gap-2">
