@@ -20,6 +20,7 @@ interface InputProps {
     minLength?: number;
     disabled?: boolean;
     required?: boolean;
+    readOnly?: boolean;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -41,6 +42,7 @@ const Input: React.FC<InputProps> = ({
     minLength,
     disabled,
     required,
+    readOnly,
 }) => {
 
     return (
@@ -56,6 +58,7 @@ const Input: React.FC<InputProps> = ({
             onKeyDown={onKeyDown}
             onBlur={onBlur}
             inputMode={inputMode}
+            readOnly={readOnly}
             min={min}
             max={max}
             maxLength={maxLength}
