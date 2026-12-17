@@ -2,35 +2,7 @@
 
 import { ActionResult, createInboundOrderSchema } from "@/schemas/inboundOrder-schema";
 import { inboundOrderService } from "@/service/inboundOrder";
-
-function filterUndefinedValues<T extends Record<string, any>>(
-    obj: T
-): Record<string, any> { 
-    return Object.fromEntries(
-        Object.entries(obj)
-        .map(
-            ([key, value]) => 
-            {
-                // will keep null in object 
-                if (value !==null && typeof value === "object")
-                    // returns value inside the object 
-                    value = filterUndefinedValues(value);
-
-                return [key, value];
-            })
-        .filter(
-            ([,value]) => 
-                value !== undefined && 
-                // this filters inside the object
-                // checks if the value is empty  
-                !(
-                    value !== null &&
-                    typeof value === "object" && 
-                    Object.keys(value).length === 0
-                )
-        )
-    ) as Partial<T>
-}
+import { filterUndefinedValues } from "@/utils/action-form/action-formUtils";
 
 
 function getFormData (formData: FormData) {
