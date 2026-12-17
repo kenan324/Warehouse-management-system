@@ -1,7 +1,8 @@
 import { db } from "@/config/firebase";
 import { purchaseOrder, purchaseOrderItems } from "@/type/order-type/purchase-order";
-import { collection, doc, getDoc, getDocs, limit, query, runTransaction, where } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, getDocs, limit, query, runTransaction, Timestamp, where } from "firebase/firestore";
 import { itemService } from "./ItemService";
+import { CreateInboundOrderSchemaType, InboundOrderSchemaType } from "@/schemas/inboundOrder-schema";
 
 
 const COLLECTION = "inboundOrder";
@@ -55,4 +56,13 @@ export const inboundOrderService = {
             })
             .finally(() => {idPromise = null});
     },
+
+    async create(data: CreateInboundOrderSchemaType): Promise<void>{
+        data.createdAt = Timestamp.now().toDate()
+        try {
+            await addDoc(collection(db, COLLECTION), data);
+        } catch (error) {
+            throw error;
+        }
+    }
 }
