@@ -3,9 +3,7 @@ import PageBreadcrumbNav from "@/components/components-cards/PageBreadcrumbNav";
 import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
-import { useActionState, useEffect, useState } from "react";
-import { submitActionFrom } from "@/action/item-action";
-import { initialActionState } from "@/schemas/item-schema";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import Button from "@/components/ui/Button/Button";
 import InputLabel from "@/components/components-cards/InputLabel";
 import { Option } from "@/type/option-type";
@@ -16,10 +14,11 @@ import { Settings } from "@/icons";
 import InboundTable from "@/components/table/InboundTable/InboundTable";
 import { purchaseOrder } from "@/type/order-type/purchase-order";
 import { purchaseOrderService } from "@/service/purchaseOrder";
-import GenerateID_Modal from "@/components/components-cards/modal/generate_id_Modal/GenerateID_Modal";
 import { inboundOrderService } from "@/service/inboundOrder";
-import { string } from "zod";
 import InboundOrderModal from "@/components/components-cards/modal/components/inboundOrderModal";
+import { submitInboundOrderAction } from "@/action/inbound-order";
+import { initialInboundOrderState } from "@/schemas/inboundOrder-schema";
+import { redirect } from "next/navigation";
 
 
 interface AddInboundFormProp {
@@ -30,8 +29,8 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
 
     const [options, setOptions] = useState<Option[]>(Options);
     const [state, formAction] = useActionState(
-        submitActionFrom,
-        initialActionState
+        submitInboundOrderAction,
+        initialInboundOrderState
     );
     const [vendor_id, setVendor_id] = useState<string>("")
     const [purchaseOrder_id, setPurchaseOrder_id] = useState<string>("")
@@ -51,6 +50,10 @@ export default function AddInboundForm({setOptions:Options} : AddInboundFormProp
     })
 
     const handleAction = async(formData: FormData) => {
+        startTransition(() => {
+            formAction(formData);
+            localStorage.removeItem("draftInboundOrder")
+        });
     }
 
     const handleClick = () => {
