@@ -96,7 +96,7 @@ function getFormData (formData: FormData) {
 
 
 
-export async function submitActionFrom(
+export async function submitItemFrom(
     previousState: ActionResult,
     formData: FormData, 
 ): Promise<ActionResult> {
@@ -131,7 +131,7 @@ export async function submitActionFrom(
     };      
 }
 
-export async function updateActionFrom(
+export async function updateItemFrom(
     id: string,
     previousState: ActionResult,
     formData: FormData, 

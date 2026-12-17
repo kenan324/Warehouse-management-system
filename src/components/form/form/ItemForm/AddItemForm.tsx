@@ -5,8 +5,8 @@ import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
 import { startTransition, useActionState, useCallback, useEffect, useState } from "react";
-import { submitActionFrom } from "@/action/item-action";
-import { initialActionState } from "@/schemas/item-schema";
+import { submitItemFrom } from "@/action/item-action";
+import { initialItemState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
 import InputLabel from "@/components/components-cards/InputLabel";
 import { Option } from "@/type/option-type";
@@ -73,8 +73,8 @@ const options: Option[]= [
 
 export default function AddItemForm() {
     const [state, formAction] = useActionState(
-        submitActionFrom,
-        initialActionState
+        submitItemFrom,
+        initialItemState
     );
 
     const {

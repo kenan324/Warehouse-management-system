@@ -6,13 +6,13 @@ import ComponentsCard from "@/components/components-cards/ComponentCard";
 import Input from "@/components/form/input/InputField";
 import Select from "@/components/form/select/Select";
 import { startTransition, useActionState, useEffect, useState } from "react";
-import { initialActionState } from "@/schemas/item-schema";
+import { initialItemState } from "@/schemas/item-schema";
 import Button from "@/components/ui/Button/Button";
 import InputLabel from "@/components/components-cards/InputLabel";
 import { Option } from "@/type/option-type";
 import { useItem } from "@/hook/Form-Hook/useForm";
 import { Item } from "@/type/item-types";
-import { updateActionFrom } from "@/action/item-action";
+import { updateItemFrom } from "@/action/item-action";
 import { getSelectedOption } from "@/utils/options/options";
 
 import { useImage } from "@/hook/Form-Hook/useImage";
@@ -82,8 +82,8 @@ export default function EditFrom(
     { id, item, images }: EditFromProp) {
 
     const [state, formAction] = useActionState(
-        updateActionFrom.bind(null, id),
-        initialActionState
+        updateItemFrom.bind(null, id),
+        initialItemState
     );
     
     const {

@@ -57,7 +57,7 @@ export type ActionResult = {
     fieldErrors?: FieldErrors
 }
 
-export const initialActionState: ActionResult = {
+export const initialItemState: ActionResult = {
     success: false,
     error: "",
     fieldErrors: {},
